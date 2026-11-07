@@ -16,7 +16,7 @@
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
-<body class="login-page">
+<body class="login-page captcha-guard-pending">
   <main class="login-shell">
     <section class="login-card-panel">
       <div class="login-card">
@@ -44,6 +44,7 @@
   </main>
   <script src="js/config.js"></script>
   <script src="js/core/api-client.js"></script>
+  <script src="js/auth/captcha-guard.js"></script>
   <script src="js/auth/google-login.js"></script>
 </body>
 </html>

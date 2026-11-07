@@ -1,6 +1,7 @@
 * { box-sizing: border-box; }
 html, body { min-height: 100%; }
 body { margin: 0; background: var(--night); color: var(--ink); font-family: var(--font-body); }
+body.captcha-guard-pending { visibility: hidden; }
 button, input { font: inherit; }
 a { color: inherit; }
 [data-theme="dark"] { --night: #101010; --ink: #f5f7ff; --muted: #a4afbd; --muted-bright: #d7dce5; --panel: #171717; --panel-soft: rgba(30, 30, 30, .78); --line: rgba(255, 255, 255, .12); --cyan: #51a0c7; --gold: #fcbe11; --blue: #51a0c7; --violet: #246788; }
