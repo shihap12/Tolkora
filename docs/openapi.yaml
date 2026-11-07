@@ -1,0 +1,46 @@
+openapi: 3.0.3
+info:
+  title: Tolkora API
+  version: 1.0.0
+servers:
+  - url: /api/v1
+paths:
+  /health:
+    get:
+      responses:
+        '200': { description: Service health }
+  /health/ready:
+    get:
+      responses:
+        '200': { description: Database readiness }
+  /csrf:
+    get:
+      responses:
+        '200': { description: CSRF token }
+  /auth/google:
+    post:
+      responses:
+        '200': { description: Authenticated session }
+  /auth/logout:
+    post:
+      responses:
+        '204': { description: Logged out }
+  /me:
+    get:
+      responses:
+        '200': { description: Current user }
+  /conversations:
+    get:
+      responses:
+        '200': { description: Conversation list }
+    post:
+      responses:
+        '201': { description: Conversation created }
+  /usage:
+    get:
+      responses:
+        '200': { description: Usage balance }
+  /account:
+    delete:
+      responses:
+        '204': { description: Account deleted }
