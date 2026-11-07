@@ -25,7 +25,7 @@
 .login-status { min-height: 24px; color: var(--muted-bright); font-size: .84rem; margin-top: 24px; }
 .login-status[data-type="error"] { color: #ff8295; }.login-status[data-type="warning"] { color: #ffc96c; }
 .turnstile-wrap { min-height: 66px; margin: 10px 0 10px; }
-.google-button { min-height: 44px; margin-top: 4px; }
+.google-button { display: flex; justify-content: flex-start; min-height: 44px; margin-top: 4px; max-width: 360px; overflow: hidden; width: 100%; }
 .login-card__terms, .login-card__privacy { color: #737c96; font-size: .75rem; line-height: 1.6; margin-top: 24px; }
 .login-card__privacy { color: var(--muted-bright); display: inline-block; margin-top: 20px; text-decoration: none; }.login-card__privacy span { color: var(--cyan); margin-left: 5px; }
 .login-card-panel__footer { color: #6d7690; font-size: .75rem; margin-top: 70px; }.footer-dot { background: var(--cyan); border-radius: 50%; box-shadow: 0 0 10px var(--cyan); display: inline-block; height: 6px; margin-right: 8px; width: 6px; }
