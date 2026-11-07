@@ -7,11 +7,11 @@ namespace Tolkora\Services;
 use Tolkora\Core\Request;
 use Tolkora\Core\Session;
 use Tolkora\Exceptions\Http;
-use Tolkora\Repositories\UserStore;
+use Tolkora\Repositories\UserRepository;
 
 final class GoogleAuthService
 {
-    public function __construct(private TokenVerifier $verifier, private UserStore $users, private Session $session)
+    public function __construct(private TokenVerifier $verifier, private UserRepository $users, private Session $session)
     {
     }
 

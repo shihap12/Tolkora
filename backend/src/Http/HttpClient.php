@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Tolkora\Services;
+namespace Tolkora\Http;
 
 interface HttpClient
 {

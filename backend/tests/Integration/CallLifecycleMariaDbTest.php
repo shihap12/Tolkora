@@ -8,7 +8,8 @@ use PDO;
 use PHPUnit\Framework\TestCase;
 use Tolkora\Core\{Clock, Config, Ulid};
 use Tolkora\Exceptions\Http;
-use Tolkora\Services\{CallLifecycle, GeminiTokenService, HttpClient};
+use Tolkora\Http\HttpClient;
+use Tolkora\Services\{CallLifecycle, GeminiTokenService};
 
 final class CallLifecycleMariaDbTest extends TestCase
 {

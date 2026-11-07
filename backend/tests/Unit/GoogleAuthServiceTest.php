@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 use Tolkora\Core\Request;
 use Tolkora\Core\Session;
 use Tolkora\Exceptions\Http;
-use Tolkora\Repositories\UserStore;
+use Tolkora\Repositories\UserRepository;
 use Tolkora\Services\GoogleAuthService;
 use Tolkora\Services\TokenVerifier;
 
@@ -22,7 +22,7 @@ final class GoogleAuthServiceTest extends TestCase
                 throw new \LogicException('must not verify');
             }
         };
-        $users = new class implements UserStore {
+        $users = new class implements UserRepository {
             public function createOrGet(array $identity): array
             {
                 throw new \LogicException('must not create');

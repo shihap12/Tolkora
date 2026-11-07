@@ -6,7 +6,8 @@ namespace Tolkora\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
 use Tolkora\Core\{Clock,Config};
-use Tolkora\Services\{GeminiTokenService,HttpClient};
+use Tolkora\Http\HttpClient;
+use Tolkora\Services\GeminiTokenService;
 
 final class GeminiTokenServiceTest extends TestCase
 {

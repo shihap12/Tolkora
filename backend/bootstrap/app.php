@@ -46,9 +46,9 @@ $container->set(Config::class, $config);
 $container->set(Database::class, static fn (): Database => new Database($config));
 $container->set(PDO::class, static fn (): PDO => $container->get(Database::class)->pdo());
 $container->set(RateLimit::class, static fn (): RateLimit => new RateLimit($container->get(PDO::class), $config));
-$container->set(\Tolkora\Services\HttpClient::class, static fn (): \Tolkora\Services\HttpClient => new \Tolkora\Services\CurlHttpClient());
-$container->set(\Tolkora\Services\GeminiTokenService::class, static fn (): \Tolkora\Services\GeminiTokenService => new \Tolkora\Services\GeminiTokenService($config, $container->get(\Tolkora\Services\HttpClient::class), $container->get(\Tolkora\Core\Clock::class)));
-$container->set(\Tolkora\Repositories\UserStore::class, static fn () => $container->get(\Tolkora\Repositories\User::class));
+$container->set(\Tolkora\Http\HttpClient::class, static fn (): \Tolkora\Http\HttpClient => new \Tolkora\Http\CurlHttpClient());
+$container->set(\Tolkora\Services\GeminiTokenService::class, static fn (): \Tolkora\Services\GeminiTokenService => new \Tolkora\Services\GeminiTokenService($config, $container->get(\Tolkora\Http\HttpClient::class), $container->get(\Tolkora\Core\Clock::class)));
+$container->set(\Tolkora\Repositories\UserRepository::class, static fn () => $container->get(\Tolkora\Repositories\User::class));
 $container->set(\Tolkora\Core\Clock::class, new \Tolkora\Core\Clock());
 $container->set(
     \Tolkora\Core\Logger::class,

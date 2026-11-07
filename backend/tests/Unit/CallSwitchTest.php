@@ -7,7 +7,8 @@ namespace Tolkora\Tests\Unit;
 use PHPUnit\Framework\TestCase;
 use Tolkora\Core\{Clock, Config};
 use Tolkora\Exceptions\Http;
-use Tolkora\Services\{CallLifecycle, GeminiTokenService, HttpClient};
+use Tolkora\Http\HttpClient;
+use Tolkora\Services\{CallLifecycle, GeminiTokenService};
 
 final class CallSwitchTest extends TestCase
 {

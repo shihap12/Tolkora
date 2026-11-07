@@ -12,7 +12,8 @@ use Tolkora\Exceptions\Http;
 use Tolkora\Repositories\{Conversation, Correction, Message};
 use Tolkora\Services\{AccountDeletion, CallLifecycle};
 use Tolkora\Core\{Clock, Config};
-use Tolkora\Services\{GeminiTokenService, HttpClient};
+use Tolkora\Http\HttpClient;
+use Tolkora\Services\GeminiTokenService;
 
 final class SecurityMariaDbTest extends TestCase
 {

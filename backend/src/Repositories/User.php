@@ -7,7 +7,7 @@ namespace Tolkora\Repositories;
 use PDO;
 use Tolkora\Core\Ulid;
 
-final class User implements UserStore
+final class User implements UserRepository
 {
     public function __construct(private PDO $pdo)
     {

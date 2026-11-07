@@ -5,7 +5,8 @@ declare(strict_types=1);
 require dirname(__DIR__, 2) . '/vendor/autoload.php';
 
 use Tolkora\Core\{Clock, Config, Env};
-use Tolkora\Services\{CallLifecycle, GeminiTokenService, HttpClient};
+use Tolkora\Http\HttpClient;
+use Tolkora\Services\{CallLifecycle, GeminiTokenService};
 
 Env::load(dirname(__DIR__, 2) . '/.env');
 $user = $argv[1] ?? '';
