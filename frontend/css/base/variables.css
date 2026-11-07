@@ -1,15 +1,16 @@
 :root {
-  --ink: #f5f7ff;
-  --muted: #9da5bd;
-  --muted-bright: #c8cde0;
-  --night: #050811;
-  --panel: #0c1120;
-  --panel-soft: rgba(17, 24, 43, .72);
-  --line: rgba(255, 255, 255, .1);
-  --cyan: #2bd9f5;
-  --blue: #3677ff;
-  --violet: #8d47ff;
-  --pink: #e85cf4;
+  --ink: #101010;
+  --muted: #64707a;
+  --muted-bright: #33434d;
+  --night: #f3f1ec;
+  --panel: #ffffff;
+  --panel-soft: rgba(255, 255, 255, .72);
+  --line: rgba(16, 16, 16, .14);
+  --cyan: #51a0c7;
+  --gold: #fcbe11;
+  --blue: #2f87ad;
+  --violet: #246788;
+  --pink: #e7a900;
   --radius-lg: 32px;
   --font-display: "Space Grotesk", sans-serif;
   --font-body: "DM Sans", sans-serif;
