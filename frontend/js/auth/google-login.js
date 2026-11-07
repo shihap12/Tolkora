@@ -37,10 +37,12 @@
       return;
     }
     showStatus('Signing you in…', 'info');
-    window.TolkoraApi.post('/auth/google', {
-      id_token: response.credential,
-      g_csrf_token: readCookie('g_csrf_token'),
-      'cf-turnstile-response': turnstileToken
+    window.TolkoraApi.csrf().then(function () {
+      return window.TolkoraApi.post('/auth/google', {
+        id_token: response.credential,
+        g_csrf_token: readCookie('g_csrf_token'),
+        'cf-turnstile-response': turnstileToken
+      });
     }).then(function () {
       window.location.replace('app.html');
     }).catch(function (error) {
