@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="css/components/message.css">
   <link rel="stylesheet" href="css/components/composer.css">
   <link rel="stylesheet" href="css/components/correction-card.css">
+  <link rel="stylesheet" href="css/components/settings-modal.css">
   <link rel="stylesheet" href="css/components/toast.css">
 </head>
 <body class="app-page">
@@ -49,10 +50,12 @@
     </main>
     <aside class="sidebar-corrections" data-corrections-panel><div class="corrections-head"><div><span class="chat-header__eyebrow">Your progress</span><h2>Gentle corrections</h2></div><span class="correction-count" data-correction-count>0</span></div><p class="corrections-intro">Small notes to help you sound more natural — never interrupting your flow.</p><div class="correction-list" data-correction-list><div class="correction-empty">Corrections will appear here after your first message.</div></div><div class="correction-tip"><span>✦</span><p><strong>Keep going.</strong><br>Fluency grows through practice, not perfection.</p></div></aside>
   </div>
+  <div class="modal-backdrop" data-settings-modal hidden><section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title"><button class="modal-close" data-close-settings aria-label="Close settings">×</button><span class="chat-header__eyebrow">Account settings</span><h2 id="settings-title">Your practice space</h2><div class="settings-row"><div><strong>Appearance</strong><small>Choose the mood for your room.</small></div><select data-theme-select><option value="dark">Midnight</option><option value="dawn">Dawn</option></select></div><div class="settings-row"><div><strong>ElevenLabs voice key</strong><small>Kept only in this browser session.</small></div><input data-elevenlabs-key type="password" placeholder="Optional key" autocomplete="off"></div><button class="settings-save" data-save-settings>Save preferences</button><hr><button class="danger-button" data-delete-account>Delete my account</button></section></div>
   <div class="toast" data-toast role="status" aria-live="polite"></div>
   <script src="js/config.js"></script>
   <script src="js/core/api-client.js"></script>
   <script src="js/core/state.js"></script>
+  <script src="js/core/storage.js"></script>
   <script src="js/utils/dom.js"></script>
   <script src="js/auth/session-guard.js"></script>
   <script src="js/conversations/conversation-service.js"></script>
@@ -62,6 +65,10 @@
   <script src="js/chat/composer.js"></script>
   <script src="js/corrections/corrections-view.js"></script>
   <script src="js/usage/usage-meter.js"></script>
+  <script src="js/settings/theme.js"></script>
+  <script src="js/settings/elevenlabs-key.js"></script>
+  <script src="js/settings/settings-modal.js"></script>
+  <script src="js/voice/call-controller.js"></script>
   <script src="js/auth/logout.js"></script>
   <script src="js/layout/layout-controller.js"></script>
 </body>

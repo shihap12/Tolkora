@@ -17,7 +17,7 @@
   window.TolkoraApi = {
     csrf: function () { return request('/csrf').then(function (data) { csrfToken = data.token; return csrfToken; }); },
     get: function (path) { return request(path); },
-    post: function (path, body) { return request(path, { method: 'POST', body: body }); },
+    post: function (path, body, headers) { return request(path, { method: 'POST', body: body, headers: headers }); },
     delete: function (path) { return request(path, { method: 'DELETE' }); }
   };
 }());

@@ -3,3 +3,7 @@ html, body { min-height: 100%; }
 body { margin: 0; background: var(--night); color: var(--ink); font-family: var(--font-body); }
 button, input { font: inherit; }
 a { color: inherit; }
+[data-theme="dawn"] { --night: #f0f4fb; --ink: #11182a; --muted: #64708a; --muted-bright: #45516a; --panel: #ffffff; --line: rgba(25, 45, 80, .14); }
+[data-theme="dawn"] body, [data-theme="dawn"] .app-page { background: var(--night); color: var(--ink); }
+[data-theme="dawn"] .sidebar-main, [data-theme="dawn"] .sidebar-corrections, [data-theme="dawn"] .login-card-panel { background: rgba(255,255,255,.72); }
+[data-theme="dawn"] .message--ai .message__body p { color: #43506b; }
