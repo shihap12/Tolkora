@@ -1,0 +1,1 @@
+-- sessions is defined in schema.sql; retained as an independently tracked migration.\n

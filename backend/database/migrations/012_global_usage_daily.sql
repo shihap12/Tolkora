@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS global_usage_daily (usage_date DATE PRIMARY KEY, seconds BIGINT UNSIGNED NOT NULL DEFAULT 0);
