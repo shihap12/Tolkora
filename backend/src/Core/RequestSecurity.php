@@ -30,6 +30,9 @@ final class RequestSecurity
     public static function assertCsrf(Request $request, Session $session): void
     {
         if ($request->path === '/api/v1/auth/google') {
+            if ($session->validCsrf($request->headers['x-csrf-token'] ?? null)) {
+                return;
+            }
             $csrf = (string) ($request->body['g_csrf_token'] ?? '');
             if ($csrf === '' || !hash_equals((string) ($request->cookies['g_csrf_token'] ?? ''), $csrf)) {
                 throw new Http('CSRF_INVALID', 'CSRF validation failed', 403);
