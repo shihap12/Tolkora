@@ -21,10 +21,10 @@ exists but production deployment or an external tool has not been verified.
 | Error handling | partial | Central bootstrap mapping; no separate ErrorHandler class |
 | Privacy-safe logging | partial | `Logger.php`; production log review not performed |
 | Least-privilege DB and constraints | done | `deploy/grants.sql.example`, schema, MariaDB tests |
-| Backups and restore test | pending | Production procedure still needs execution |
+| Backups and restore test | partial | `docs/production-hardening.md`; drill not run here |
 | Account linking/recovery | not applicable | Google-only authentication |
 | Dependency audit | done | CI and Composer audit passed locally |
-| Dependabot/CodeQL | pending | Not configured |
+| Dependabot/CodeQL | done | `.github/dependabot.yml`, `.github/workflows/codeql.yml` |
 | Server hardening | partial | Example PHP/Apache configs only |
 | Monitoring and alerts | partial | Audit events exist; alerting is not configured |
-| Security/ZAP/Burp testing | partial | PHPUnit security tests passed; ZAP/Burp not run |
+| Security/ZAP/Burp testing | partial | `docs/security-testing.md`; PHPUnit passed, scanners not run |

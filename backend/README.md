@@ -1,15 +1,21 @@
 # Tolkora backend
 
-PHP 8.2 no-framework API foundation. Configure `backend/.env`, install Composer dependencies with `composer install`, import `database/schema.sql`, and point Apache `/api` at `backend/public`.
+PHP 8.2 no-framework API. The frontend is a sibling directory, not part of
+the backend. Apache serves `frontend/` and aliases `/api` to `backend/public`.
+Configure `backend/.env`, install Composer dependencies, and run migrations.
 
 ## Implemented
 - Strict typed PSR-4 core, PDO prepared statements, JSON envelopes, request IDs, secure headers, sessions and CSRF primitives.
-- Health, readiness, CSRF, Google-auth placeholder, logout, current-user, conversation listing/creation and message listing routes.
-- InnoDB schema with foreign keys and cascade deletion.
+- Health/readiness, CSRF, Google authentication, logout, current-user,
+  conversation/message/correction CRUD, calls, usage and account deletion.
+- InnoDB schema with foreign keys, cascade deletion, quota ledger and
+  idempotency protection.
+- Cron maintenance jobs and log/stub mail drivers.
 
 ## Known limitations
-Google token verification and the login endpoint remain intentionally incomplete;
-the login endpoint fails closed with 501 until Google verification is configured.
+The real Google client ID and Gemini API key must be supplied in `.env`.
+Production HTTPS, PHP-FPM capacity, ZAP/Burp scans, backup restore drills and
+MySQL 8 execution are not verified on this workstation.
 
 ## Verification commands
 
@@ -25,7 +31,7 @@ vendor/bin/phpstan analyse
 vendor/bin/phpcs --warning-severity=0
 ```
 
-CI runs these commands against a real MySQL 8 service. Local database, CPU,
+CI is configured to run these commands against a real MySQL 8 service. Local database, CPU,
 RAM, PHP-FPM worker capacity and network limits are not verified by these
 commands. For measured mixed traffic, see
 [`tests/load/README.md`](tests/load/README.md); do not infer capacity from an
