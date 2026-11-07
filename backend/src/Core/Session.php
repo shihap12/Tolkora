@@ -65,4 +65,16 @@ final class Session
         return is_string($token)
             && hash_equals((string) ($_SESSION['csrf'] ?? ''), $token);
     }
+
+    public function markCaptchaVerified(): void
+    {
+        $_SESSION['captcha_verified_at'] = time();
+    }
+
+    public function captchaVerified(): bool
+    {
+        $verifiedAt = (int) ($_SESSION['captcha_verified_at'] ?? 0);
+
+        return $verifiedAt > 0 && $verifiedAt >= time() - 1800;
+    }
 }

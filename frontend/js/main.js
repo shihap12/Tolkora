@@ -1,14 +1,46 @@
 (function () {
   'use strict';
 
-  var splash = document.querySelector('[data-splash]');
-  if (!splash) return;
+  var config = window.TOLKORA_CONFIG || {};
+  var widget = document.querySelector('[data-captcha-widget]');
+  var status = document.querySelector('[data-captcha-status]');
 
-  window.setTimeout(function () {
-    splash.classList.add('splash--exit');
-  }, 2700);
+  function setStatus(message, type) {
+    status.textContent = message;
+    status.dataset.type = type || 'info';
+  }
 
-  window.setTimeout(function () {
-    window.location.replace('login.html');
-  }, 3350);
+  function verify(token) {
+    setStatus('Verifying your access…', 'info');
+    window.TolkoraApi.csrf().then(function () {
+      return window.TolkoraApi.post('/captcha/verify', { 'cf-turnstile-response': token });
+    }).then(function () {
+      window.location.replace('login.html');
+    }).catch(function (error) {
+      setStatus(error.message || 'The security check failed. Please try again.', 'error');
+      if (window.turnstile) window.turnstile.reset();
+    });
+  }
+
+  function render() {
+    if (!window.turnstile) {
+      setStatus('Security check is still loading…', 'info');
+      window.setTimeout(render, 400);
+      return;
+    }
+    if (!config.turnstileSiteKey) {
+      setStatus('Turnstile is not configured.', 'error');
+      return;
+    }
+    window.turnstile.render(widget, {
+      sitekey: config.turnstileSiteKey,
+      theme: 'dark',
+      callback: verify,
+      'expired-callback': function () { setStatus('The check expired. Please complete it again.', 'error'); },
+      'error-callback': function () { setStatus('The security check failed. Please retry.', 'error'); }
+    });
+    setStatus('Complete the check below to continue.', 'info');
+  }
+
+  window.setTimeout(render, 300);
 }());

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050811">
-  <title>Tolkora | Speak with confidence</title>
+  <title>Security check | Tolkora</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -12,20 +12,24 @@
   <link rel="stylesheet" href="css/base/themes.css">
   <link rel="stylesheet" href="css/base/typography.css">
   <link rel="stylesheet" href="css/pages/landing.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
 </head>
 <body class="landing-page">
-  <main class="splash" data-splash>
-    <div class="splash__glow"></div>
-    <div class="brand-lockup brand-lockup--splash" aria-label="Tolkora">
-      <div class="brand-mark" aria-hidden="true"><img src="Talkora.svg" alt=""></div>
-      <div class="brand-word" data-brand-word>
-        <span>T</span><span>o</span><span>l</span><span>k</span><span>o</span><span>r</span><span>a</span>
-      </div>
-    </div>
-    <p class="splash__tagline">Find your voice in English.</p>
-    <div class="splash__loader" aria-hidden="true"><span></span></div>
+  <main class="captcha-gateway">
+    <div class="captcha-gateway__ambient"></div>
+    <section class="captcha-card" aria-labelledby="captcha-title">
+      <div class="captcha-card__brand"><img src="Talkora.svg" alt=""><span>Talkora</span></div>
+      <div class="captcha-card__icon" aria-hidden="true">✦</div>
+      <span class="captcha-card__eyebrow">A quiet first step</span>
+      <h1 id="captcha-title">Let’s make sure<br><em>you’re human.</em></h1>
+      <p>Complete this quick security check to enter your English practice space.</p>
+      <div class="captcha-status" data-captcha-status role="status" aria-live="polite">Loading security check…</div>
+      <div class="captcha-widget" data-captcha-widget></div>
+      <div class="captcha-card__footer"><span></span> Protected by Cloudflare Turnstile</div>
+    </section>
   </main>
   <script src="js/config.js"></script>
+  <script src="js/core/api-client.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

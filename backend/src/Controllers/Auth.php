@@ -19,10 +19,13 @@ final class Auth
 
     public function google(Request $request, array $params = []): never
     {
-        $this->turnstile->verify(
-            (string) ($request->body['cf-turnstile-response'] ?? ''),
-            $request->remoteAddress
-        );
+        if (!$this->session->captchaVerified()) {
+            $this->turnstile->verify(
+                (string) ($request->body['cf-turnstile-response'] ?? ''),
+                $request->remoteAddress
+            );
+            $this->session->markCaptchaVerified();
+        }
         $result = $this->google->login($request);
         $user = $this->session->userId();
         if ($user !== null) {
