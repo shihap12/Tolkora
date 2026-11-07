@@ -12,9 +12,10 @@ final class Session
             return;
         }
 
+        $secure = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
         session_name('tolkora_sid');
         session_set_cookie_params([
-            'secure' => true,
+            'secure' => $secure,
             'httponly' => true,
             'samesite' => 'Lax',
             'path' => '/',
@@ -42,7 +43,7 @@ final class Session
             setcookie(session_name(), '', [
                 'expires' => 1,
                 'path' => $params['path'],
-                'secure' => true,
+                'secure' => (bool) $params['secure'],
                 'httponly' => true,
                 'samesite' => 'Lax',
             ]);

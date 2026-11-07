@@ -1,1 +1,17 @@
-﻿/* base\variables.css: styles placeholder. */
+:root {
+  --ink: #f5f7ff;
+  --muted: #9da5bd;
+  --muted-bright: #c8cde0;
+  --night: #050811;
+  --panel: #0c1120;
+  --panel-soft: rgba(17, 24, 43, .72);
+  --line: rgba(255, 255, 255, .1);
+  --cyan: #2bd9f5;
+  --blue: #3677ff;
+  --violet: #8d47ff;
+  --pink: #e85cf4;
+  --radius-lg: 32px;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --shadow-glow: 0 24px 80px rgba(27, 105, 255, .2);
+}

@@ -18,7 +18,7 @@ final class GoogleAuthService
     public function login(Request $request): array
     {
         foreach ($request->body as $field => $_) {
-            if (!in_array($field, ['id_token', 'g_csrf_token'], true)) {
+            if (!in_array($field, ['id_token', 'g_csrf_token', 'cf-turnstile-response'], true)) {
                 throw new Http('VALIDATION_ERROR', 'Unknown field', 422, ['field' => $field]);
             }
         }

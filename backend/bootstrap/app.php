@@ -40,6 +40,7 @@ $config = new Config([
     'security' => require dirname(__DIR__) . '/config/security.php',
     'limits' => require dirname(__DIR__) . '/config/limits.php',
     'mail' => require dirname(__DIR__) . '/config/mail.php',
+    'turnstile' => require dirname(__DIR__) . '/config/turnstile.php',
 ]);
 $container = new Container();
 $container->set(Config::class, $config);
@@ -71,8 +72,7 @@ $container->set(\Tolkora\Services\TokenVerifier::class, static fn (): \Tolkora\S
         $config,
         new \Tolkora\Services\GoogleJwksProvider(),
         $container->get(\Tolkora\Core\Clock::class)
-    )
-);
+    ));
 $container->set(
     \Tolkora\Core\SessionHandlerDb::class,
     static fn (): \Tolkora\Core\SessionHandlerDb => new \Tolkora\Core\SessionHandlerDb(
@@ -81,7 +81,9 @@ $container->set(
     )
 );
 $container->set(Session::class, new Session());
-if (PHP_SAPI !== 'cli') { session_set_save_handler($container->get(\Tolkora\Core\SessionHandlerDb::class), true); } $container->get(Session::class)->start();
+if (PHP_SAPI !== 'cli') {
+    session_set_save_handler($container->get(\Tolkora\Core\SessionHandlerDb::class), true);
+} $container->get(Session::class)->start();
 SecurityHeaders::apply();
 
 if (PHP_SAPI === 'cli') {
@@ -91,8 +93,7 @@ if (PHP_SAPI === 'cli') {
 $requestId = bin2hex(random_bytes(16));
 try {
     $request = Request::capture();
-}
-        catch (\Tolkora\Exceptions\Http $exception) {
+} catch (\Tolkora\Exceptions\Http $exception) {
     Response::error($exception->errorCode, $exception->getMessage(), $requestId, $exception->status, $exception->details);
 }
 $request = new Request(
@@ -120,11 +121,9 @@ try {
     $router = new Router();
     require dirname(__DIR__) . '/routes/api.php';
     $router->dispatch($request);
-}
-catch (\Tolkora\Exceptions\Http $exception) {
+} catch (\Tolkora\Exceptions\Http $exception) {
     Response::error($exception->errorCode, $exception->getMessage(), $requestId, $exception->status, $exception->details);
-}
-catch (\Throwable $exception) {
+} catch (\Throwable $exception) {
     error_log($exception->getMessage());
     Response::error('INTERNAL_ERROR', 'An internal error occurred', $requestId, 500);
 }

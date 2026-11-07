@@ -1,1 +1,17 @@
-﻿/* pages\landing.css: styles placeholder. */
+.splash { align-items: center; background: #02040a; display: flex; flex-direction: column; justify-content: center; min-height: 100vh; overflow: hidden; position: relative; transition: opacity .65s ease, transform .65s ease; }
+.splash--exit { opacity: 0; transform: scale(1.04); }
+.splash__glow { background: radial-gradient(circle, rgba(47, 105, 255, .32), transparent 68%); height: min(80vw, 900px); left: 50%; position: absolute; top: 50%; transform: translate(-50%, -50%); width: min(80vw, 900px); }
+.brand-lockup { align-items: center; display: flex; position: relative; z-index: 1; }
+.brand-lockup--splash { animation: lockup-arrive .95s cubic-bezier(.2,.8,.2,1) .25s both; flex-direction: column; gap: 20px; }
+.brand-mark { display: grid; place-items: center; }
+.brand-mark img { display: block; height: 108px; object-fit: contain; width: 108px; }
+.brand-word { color: var(--ink); display: flex; font: 700 clamp(3.2rem, 11vw, 7rem)/.9 var(--font-display); letter-spacing: -.1em; }
+.brand-word span { display: inline-block; }
+.brand-lockup--splash .brand-word span:nth-child(odd) { animation: letter-in 1.15s cubic-bezier(.2,.8,.2,1) both; }
+.brand-lockup--splash .brand-word span:nth-child(even) { animation: letter-in 1.15s cubic-bezier(.2,.8,.2,1) .16s both; }
+.splash__tagline { color: var(--muted); font-size: .82rem; letter-spacing: .24em; margin-top: 40px; position: relative; text-transform: uppercase; z-index: 1; }
+.splash__loader { background: rgba(255,255,255,.1); border-radius: 20px; height: 3px; margin-top: 42px; overflow: hidden; position: relative; width: 76px; z-index: 1; }
+.splash__loader span { animation: loader 2.2s ease-in-out infinite; background: linear-gradient(90deg, var(--violet), var(--cyan)); border-radius: inherit; display: block; height: 100%; width: 40%; }
+@keyframes letter-in { from { opacity: 0; transform: translateX(var(--from, 0)) scale(.7); } to { opacity: 1; transform: translateX(0) scale(1); } }
+@keyframes lockup-arrive { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes loader { 0% { transform: translateX(-120%); } 55%, 100% { transform: translateX(260%); } }

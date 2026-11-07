@@ -28,3 +28,12 @@ to the non-network `log` driver; `MAIL_DRIVER=stub` disables even logging.
 Failures remain queued and are retried by a later run. Daily delivery is
 limited by `MAIL_DAILY_CAP`, and every maintenance cron uses a named MySQL
 `GET_LOCK` to prevent concurrent workers.
+
+## Frontend authentication security
+
+The login page uses the official Google Identity Services browser SDK and Cloudflare
+Turnstile. The Turnstile token is sent to `POST /api/v1/auth/google`, where the
+backend validates it against Cloudflare's Siteverify endpoint; the browser never
+receives the Turnstile secret. Public frontend values belong in
+`frontend/js/config.js`, while `GOOGLE_CLIENT_ID` and
+`CLOUDFLARE_TURNSTILE_SECRET_KEY` remain deployment configuration.

@@ -8,16 +8,21 @@ use Tolkora\Core\Request;
 use Tolkora\Core\Response;
 use Tolkora\Core\Session;
 use Tolkora\Services\GoogleAuthService;
+use Tolkora\Services\TurnstileVerifier;
 use PDO;
 
 final class Auth
 {
-    public function __construct(private GoogleAuthService $google, private Session $session, private PDO $pdo)
+    public function __construct(private GoogleAuthService $google, private Session $session, private PDO $pdo, private TurnstileVerifier $turnstile)
     {
     }
 
     public function google(Request $request, array $params = []): never
     {
+        $this->turnstile->verify(
+            (string) ($request->body['cf-turnstile-response'] ?? ''),
+            $request->remoteAddress
+        );
         $result = $this->google->login($request);
         $user = $this->session->userId();
         if ($user !== null) {

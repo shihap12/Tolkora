@@ -1,1 +1,2 @@
-﻿/* base\typography.css: styles placeholder. */
+h1, h2, p { margin: 0; }
+h1, h2 { font-family: var(--font-display); letter-spacing: -.05em; }

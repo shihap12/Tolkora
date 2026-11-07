@@ -1,1 +1,5 @@
-﻿/* base\themes.css: styles placeholder. */
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body { margin: 0; background: var(--night); color: var(--ink); font-family: var(--font-body); }
+button, input { font: inherit; }
+a { color: inherit; }

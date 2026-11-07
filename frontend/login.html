@@ -1,2 +1,52 @@
-﻿<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Tolkora</title></head><body><!-- login.html: page entry point placeholder. --></body></html>
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050811">
+  <title>Sign in | Tolkora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base/variables.css">
+  <link rel="stylesheet" href="css/base/themes.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/base/rtl.css">
+  <link rel="stylesheet" href="css/pages/login.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-brand-panel" aria-label="Tolkora">
+      <div class="login-brand-panel__orb login-brand-panel__orb--one"></div>
+      <div class="login-brand-panel__orb login-brand-panel__orb--two"></div>
+      <div class="brand-lockup brand-lockup--login">
+        <div class="brand-mark" aria-hidden="true"><img src="Talkora.svg" alt=""></div>
+        <div class="brand-word" aria-hidden="true"><span>T</span><span>o</span><span>l</span><span>k</span><span>o</span><span>r</span><span>a</span></div>
+      </div>
+      <p class="login-brand-panel__eyebrow">Speak. Learn. Grow.</p>
+      <p class="login-brand-panel__copy">A calm space to practice real English conversations, one brave sentence at a time.</p>
+      <div class="login-brand-panel__line"></div>
+    </section>
+    <section class="login-card-panel">
+      <div class="login-card">
+        <div class="login-card__eyebrow">Welcome to Tolkora</div>
+        <h1>Start speaking<br><em>with confidence.</em></h1>
+        <p class="login-card__intro">Sign in to continue your personal English practice space.</p>
+        <div class="login-status" data-login-status role="status" aria-live="polite"></div>
+        <div class="turnstile-wrap" data-turnstile-wrap>
+          <div data-turnstile></div>
+        </div>
+        <div id="google-button" class="google-button"></div>
+        <p class="login-card__terms">By continuing, you agree to practice respectfully and keep your account secure.</p>
+        <a class="login-card__privacy" href="privacy.html">Privacy &amp; data safety <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="login-card-panel__footer"><span class="footer-dot"></span> Your voice, your pace.</div>
+    </section>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/core/api-client.js"></script>
+  <script src="js/auth/google-login.js"></script>
+</body>
+</html>
