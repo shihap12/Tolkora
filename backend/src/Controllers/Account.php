@@ -1,1 +1,26 @@
-<?php declare(strict_types=1); namespace Tolkora\Controllers; use Tolkora\Core\{Request,Response}; final class Account extends ApiController { public function __invoke(Request $r,array $p=[]):never{$u=$this->auth($r);$pdo=$this->db->pdo();$s=$pdo->prepare('SELECT id FROM users WHERE public_id=?');$s->execute([$u]);$id=$s->fetchColumn();if(!$id)Response::error('NOT_FOUND','Resource not found',$this->id($r),404);$pdo->beginTransaction();try{$d=$pdo->prepare('DELETE FROM users WHERE id=?');$d->execute([$id]);$pdo->commit();$this->session->logout();Response::json(null,$this->id($r));}catch(\Throwable $e){$pdo->rollBack();throw $e;}}}
+<?php
+
+declare(strict_types=1);
+
+namespace Tolkora\Controllers;
+
+use Tolkora\Core\{Request, Response};
+use Tolkora\Services\AccountDeletion;
+
+final class Account extends ApiController
+{
+    public function __construct(
+        \Tolkora\Core\Database $db,
+        \Tolkora\Core\Session $session,
+        private AccountDeletion $deletion
+    ) {
+        parent::__construct($db, $session);
+    }
+
+    public function __invoke(Request $request, array $params = []): never
+    {
+        $this->deletion->delete($this->auth($request));
+        $this->session->logout();
+        Response::json(null, $this->id($request));
+    }
+}

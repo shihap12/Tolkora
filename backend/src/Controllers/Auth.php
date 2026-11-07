@@ -8,20 +8,32 @@ use Tolkora\Core\Request;
 use Tolkora\Core\Response;
 use Tolkora\Core\Session;
 use Tolkora\Services\GoogleAuthService;
+use PDO;
 
 final class Auth
 {
-    public function __construct(private GoogleAuthService $google, private Session $session)
+    public function __construct(private GoogleAuthService $google, private Session $session, private PDO $pdo)
     {
     }
 
     public function google(Request $request, array $params = []): never
     {
-        Response::json($this->google->login($request), (string) ($request->headers['x-request-id'] ?? ''));
+        $result = $this->google->login($request);
+        $user = $this->session->userId();
+        if ($user !== null) {
+            $audit = $this->pdo->prepare('INSERT INTO audit_log(user_id,event) SELECT id,? FROM users WHERE public_id=?');
+            $audit->execute(['login', $user]);
+        }
+        Response::json($result, (string) ($request->headers['x-request-id'] ?? ''));
     }
 
     public function logout(Request $request, array $params = []): never
     {
+        $user = $this->session->userId();
+        if ($user !== null) {
+            $audit = $this->pdo->prepare('INSERT INTO audit_log(user_id,event) SELECT id,? FROM users WHERE public_id=?');
+            $audit->execute(['logout', $user]);
+        }
         $this->session->logout();
         Response::json(null, (string) ($request->headers['x-request-id'] ?? ''));
     }

@@ -40,8 +40,19 @@ final class User implements UserStore
             }
             if ($created) {
                 try {
-                    $mail = $this->pdo->prepare('INSERT INTO mail_queue (user_id, kind) VALUES (:user_id, :kind)');
-                    $mail->execute(['user_id' => $user['id'], 'kind' => 'welcome']);
+                    $mail = $this->pdo->prepare(
+                        "INSERT INTO mail_queue (user_id, kind)
+                         SELECT :user_id, :kind FROM DUAL
+                         WHERE NOT EXISTS (
+                             SELECT 1 FROM mail_queue WHERE user_id=:user_id_check AND kind=:kind_check
+                         )"
+                    );
+                    $mail->execute([
+                        'user_id' => $user['id'],
+                        'kind' => 'welcome',
+                        'user_id_check' => $user['id'],
+                        'kind_check' => 'welcome',
+                    ]);
                 } catch (\PDOException $exception) {
                     if (!str_contains(strtolower($exception->getMessage()), 'mail_queue')) {
                         throw $exception;

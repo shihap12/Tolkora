@@ -51,7 +51,8 @@ final class CallLifecycle
         } catch (\Throwable $e) {
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
-            } throw $e;
+            }
+            throw $e;
         }
         try {
             $token = $this->tokens->mint();
@@ -96,7 +97,8 @@ final class CallLifecycle
         } catch (\Throwable $e) {
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
-            } throw $e;
+            }
+            throw $e;
         }
         $token = $this->tokens->mint();
         $result = ['id' => $public,'reserved_seconds' => $seconds,'token' => $token['token'],'token_expires_at' => $token['expires_at']];
@@ -138,7 +140,9 @@ final class CallLifecycle
                 $count++;
             } catch (\Throwable) {
             }
-        } return $count;
+        }
+
+            return $count;
     }
 
     private function settleByPublic(string $userId, string $public, bool $orphan): array
@@ -182,7 +186,9 @@ final class CallLifecycle
     {
         if ($seconds < 1) {
             $seconds = (int)$this->config->get('limits.max_call_seconds_per_segment', 540);
-        } return min($seconds, (int)$this->config->get('limits.max_call_seconds_per_segment', 540));
+        }
+
+            return min($seconds, (int)$this->config->get('limits.max_call_seconds_per_segment', 540));
     }
     private function lockUser(string $public): int
     {

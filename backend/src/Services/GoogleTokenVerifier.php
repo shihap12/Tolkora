@@ -38,12 +38,14 @@ final class GoogleTokenVerifier implements TokenVerifier
         $audience = $payload['aud'] ?? null;
         $clientId = (string) $this->config->get('google.client_id', '');
         $audiences = is_array($audience) ? $audience : [$audience];
-        if ($clientId === '' || !in_array($clientId, $audiences, true)
+        if (
+            $clientId === '' || !in_array($clientId, $audiences, true)
             || !in_array($payload['iss'] ?? null, ['accounts.google.com', 'https://accounts.google.com'], true)
             || !is_int($payload['exp'] ?? null) || $payload['exp'] <= $this->clock->now()->getTimestamp()
             || !is_string($payload['sub'] ?? null) || $payload['sub'] === ''
             || ($payload['email_verified'] ?? false) !== true
-            || !is_string($payload['email'] ?? null) || $payload['email'] === '') {
+            || !is_string($payload['email'] ?? null) || $payload['email'] === ''
+        ) {
             throw new Unauthorized('Invalid Google ID token');
         }
         return [

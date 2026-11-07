@@ -41,6 +41,11 @@ foreach (glob(dirname(__DIR__) . '/database/migrations/*.sql') ?: [] as $file) {
         $existing = $pdo->query("SHOW TABLES LIKE 'users'")->fetchColumn();
         if ($existing === false) {
             $sql = (string) file_get_contents(dirname(__DIR__) . '/database/schema.sql');
+            $sql = preg_replace(
+                '/^\s*(CREATE DATABASE IF NOT EXISTS[^;]+;|USE\s+[^;]+;)\s*/im',
+                '',
+                $sql
+            ) ?? $sql;
             $pdo->exec($sql);
         }
     } elseif (trim($sql) !== '') {
