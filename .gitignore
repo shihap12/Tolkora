@@ -1,0 +1,17 @@
+﻿.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+/vendor/
+backend/vendor/
+frontend/vendor/*
+backend/storage/logs/*
+!backend/storage/logs/.gitkeep
+.phpunit.result.cache
+.php-cs-fixer.cache
+coverage/
+*.log
+.DS_Store
+Thumbs.db
