@@ -34,6 +34,7 @@ Env::load(dirname(__DIR__) . '/.env');
 $config = new Config([
     'app' => require dirname(__DIR__) . '/config/app.php',
     'database' => require dirname(__DIR__) . '/config/database.php',
+    'google' => require dirname(__DIR__) . '/config/google.php',
     'security' => require dirname(__DIR__) . '/config/security.php',
     'limits' => require dirname(__DIR__) . '/config/limits.php',
 ]);
@@ -41,6 +42,15 @@ $container = new Container();
 $container->set(Config::class, $config);
 $container->set(Database::class, static fn (): Database => new Database($config));
 $container->set(PDO::class, static fn (): PDO => $container->get(Database::class)->pdo());
+$container->set(\Tolkora\Repositories\UserStore::class, static fn () => $container->get(\Tolkora\Repositories\User::class));
+$container->set(\Tolkora\Core\Clock::class, new \Tolkora\Core\Clock());
+$container->set(\Tolkora\Services\TokenVerifier::class, static fn (): \Tolkora\Services\TokenVerifier =>
+    new \Tolkora\Services\GoogleTokenVerifier(
+        $config,
+        new \Tolkora\Services\GoogleJwksProvider(),
+        $container->get(\Tolkora\Core\Clock::class)
+    )
+);
 $container->set(
     \Tolkora\Core\SessionHandlerDb::class,
     static fn (): \Tolkora\Core\SessionHandlerDb => new \Tolkora\Core\SessionHandlerDb(
@@ -60,7 +70,8 @@ $request = new Request(
     $request->headers + ['x-request-id' => $requestId],
     $request->query,
     $request->body,
-    $request->userId
+    $request->userId,
+    $request->cookies
 );
 
 if (in_array($request->method, ['POST', 'PUT', 'PATCH', 'DELETE'], true)) {

@@ -1,1 +1,28 @@
-<?php declare(strict_types=1); namespace Tolkora\Controllers; use Tolkora\Core\{Request,Response,Ulid}; use Tolkora\Exceptions\Validation; final class Auth extends ApiController { public function google(Request $r,array $p=[]):never { $this->validateBody($r,['id_token','g_csrf_token']); if(!isset($r->body['id_token'])) throw new Validation('Google ID token required'); Response::error('AUTH_NOT_CONFIGURED','Google verification must be configured before login', $this->id($r),501); } public function logout(Request $r,array $p=[]):never{$this->session->logout();Response::json(null,$this->id($r));} }
+<?php
+
+declare(strict_types=1);
+
+namespace Tolkora\Controllers;
+
+use Tolkora\Core\Request;
+use Tolkora\Core\Response;
+use Tolkora\Core\Session;
+use Tolkora\Services\GoogleAuthService;
+
+final class Auth
+{
+    public function __construct(private GoogleAuthService $google, private Session $session)
+    {
+    }
+
+    public function google(Request $request, array $params = []): never
+    {
+        Response::json($this->google->login($request), (string) ($request->headers['x-request-id'] ?? ''));
+    }
+
+    public function logout(Request $request, array $params = []): never
+    {
+        $this->session->logout();
+        Response::json(null, (string) ($request->headers['x-request-id'] ?? ''));
+    }
+}
