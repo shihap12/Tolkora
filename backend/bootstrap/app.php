@@ -86,6 +86,10 @@ if (PHP_SAPI !== 'cli') {
 } $container->get(Session::class)->start();
 SecurityHeaders::apply();
 
+if (defined('TOLKORA_BOOTSTRAP_ONLY') && TOLKORA_BOOTSTRAP_ONLY === true) {
+    return;
+}
+
 if (PHP_SAPI === 'cli') {
     return;
 }

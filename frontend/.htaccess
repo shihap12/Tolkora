@@ -1,0 +1,4 @@
+Options -Indexes
+RewriteEngine On
+
+RewriteRule ^(login|app|privacy)\.html$ __gate.php?file=$1.html [END,QSA]
