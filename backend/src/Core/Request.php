@@ -48,7 +48,12 @@ final class Request
             }
             $body = $decoded;
         }
-        return new self($_SERVER['REQUEST_METHOD'] ?? 'GET', parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', $headers, $_GET, $body, null, $_COOKIE, (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
+        $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+        $apiPrefix = strpos($path, '/api/v1');
+        if ($apiPrefix !== false) {
+            $path = substr($path, $apiPrefix);
+        }
+        return new self($_SERVER['REQUEST_METHOD'] ?? 'GET', $path, $headers, $_GET, $body, null, $_COOKIE, (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
     }
 
     public function withUser(string $id): self
