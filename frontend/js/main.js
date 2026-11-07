@@ -34,7 +34,7 @@
     }
     window.turnstile.render(widget, {
       sitekey: config.turnstileSiteKey,
-      theme: 'dark',
+      theme: 'light',
       callback: verify,
       'expired-callback': function () { setStatus('The check expired. Please complete it again.', 'error'); },
       'error-callback': function () { setStatus('The security check failed. Please retry.', 'error'); }

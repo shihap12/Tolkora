@@ -14,6 +14,9 @@
 .login-brand-panel__copy { color: var(--muted); line-height: 1.8; margin-top: 18px; max-width: 360px; position: relative; text-align: center; z-index: 1; }
 .login-brand-panel__line { background: linear-gradient(90deg, transparent, var(--blue), transparent); height: 1px; margin-top: 42px; opacity: .7; width: 220px; }
 .login-card-panel { align-items: center; background: rgba(255, 255, 255, .58); border-right: 1px solid rgba(16, 16, 16, .12); display: flex; flex-direction: column; justify-content: center; padding: 48px clamp(28px, 7vw, 100px); }
+.login-card-panel::before { background: linear-gradient(rgba(81, 160, 199, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(81, 160, 199, .08) 1px, transparent 1px); background-size: 42px 42px; content: ""; inset: 0; mask-image: linear-gradient(90deg, rgba(0,0,0,.7), transparent 80%); pointer-events: none; position: absolute; }
+.login-card-panel { position: relative; }
+.login-card, .login-card-panel__footer { position: relative; z-index: 1; }
 .login-card { max-width: 430px; width: 100%; }
 .login-card__eyebrow { color: var(--cyan); font-size: .75rem; font-weight: 700; letter-spacing: .18em; margin-bottom: 22px; text-transform: uppercase; }
 .login-card h1 { font-size: clamp(2.8rem, 5vw, 4.5rem); line-height: .96; }
