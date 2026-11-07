@@ -44,3 +44,44 @@ paths:
     delete:
       responses:
         '204': { description: Account deleted }
+  /calls/start:
+    post:
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: { seconds: { type: integer, minimum: 1, maximum: 540 } }
+      responses:
+        '201': { description: Token and reserved call }
+  /calls/{id}/renew:
+    post:
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Renewed call token }
+  /calls/{id}/end:
+    post:
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Settled call usage }
