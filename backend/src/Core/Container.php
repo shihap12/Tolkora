@@ -32,6 +32,10 @@ final class Container
         $arguments = [];
         foreach ($constructor->getParameters() as $parameter) {
             $type = $parameter->getType();
+            if ($parameter->isDefaultValueAvailable()) {
+                $arguments[] = $parameter->getDefaultValue();
+                continue;
+            }
             if (!$type instanceof ReflectionNamedType || $type->isBuiltin()) {
                 throw new \RuntimeException('Unresolvable dependency');
             }
