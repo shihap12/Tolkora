@@ -37,7 +37,7 @@
       return;
     }
     window.google.accounts.id.initialize({ client_id: config.googleClientId, callback: handleGoogle, ux_mode: 'popup' });
-    window.google.accounts.id.renderButton(loginButton, { theme: 'outline', size: 'large', shape: 'rectangular', width: 360, text: 'continue_with', logo_alignment: 'left' });
+    window.google.accounts.id.renderButton(loginButton, { theme: 'filled_black', size: 'large', shape: 'rectangular', width: 360, text: 'continue_with', logo_alignment: 'left' });
   }
 
   window.TolkoraApi.get('/captcha/status').then(function (result) {

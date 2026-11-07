@@ -15,7 +15,8 @@
     window.TolkoraApi.csrf().then(function () {
       return window.TolkoraApi.post('/captcha/verify', { 'cf-turnstile-response': token });
     }).then(function () {
-      window.location.replace('login.html');
+      document.querySelector('.captcha-gateway').classList.add('captcha-gateway--success');
+      window.setTimeout(function () { window.location.replace('login.html'); }, 1400);
     }).catch(function (error) {
       setStatus(error.message || 'The security check failed. Please try again.', 'error');
       if (window.turnstile) window.turnstile.reset();
