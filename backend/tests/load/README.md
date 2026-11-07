@@ -42,3 +42,10 @@ Do not compare this result with the brief's targets without recording the
 machine, PHP/web-server configuration, database configuration and exact
 command. Increase concurrency gradually and never run this against production
 without approval.
+
+## Recorded local run
+
+On 2026-11-07, using Windows 11, 12 reported CPU cores, PHP 8.2.12,
+MariaDB 10.4, and the PHP development server, 60 requests at concurrency 10
+reported p95 **1664.49 ms** and **0.00%** errors. This is not a production
+capacity claim and is not comparable to the brief's PHP-FPM target.
