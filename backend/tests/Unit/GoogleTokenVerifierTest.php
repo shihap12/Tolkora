@@ -69,8 +69,13 @@ final class GoogleTokenVerifierTest extends TestCase
         return new GoogleTokenVerifier(
             new Config(['google' => ['client_id' => 'client-1']]),
             new class ($publicKey) implements GoogleKeyProvider {
-                public function __construct(private string $key) {}
-                public function key(string $kid): string { return $this->key; }
+                public function __construct(private string $key)
+                {
+                }
+                public function key(string $kid): string
+                {
+                    return $this->key;
+                }
             },
             new Clock()
         );

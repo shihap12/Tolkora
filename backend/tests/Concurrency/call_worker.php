@@ -44,9 +44,9 @@ try {
     echo json_encode(['ok' => true, 'result' => $result], JSON_THROW_ON_ERROR);
 } catch (Throwable $exception) {
     echo json_encode([
-        'ok' => false,
-        'code' => $exception instanceof \Tolkora\Exceptions\Http
-            ? $exception->errorCode
-            : 'UNEXPECTED',
+    'ok' => false,
+    'code' => $exception instanceof \Tolkora\Exceptions\Http
+    ? $exception->errorCode
+    : 'UNEXPECTED',
     ], JSON_THROW_ON_ERROR);
 }

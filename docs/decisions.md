@@ -21,3 +21,10 @@ The token is only for the browser's direct Live API WebSocket; PHP never proxies
 audio. Ephemeral tokens are currently preview, Live API only, and the token name
 must be used as the client's temporary API key. Model/API availability and quota
 remain external limitations; failures fail closed and refund the reservation.
+## Mail and maintenance jobs
+
+Welcome mail is queued with a unique `(user_id, kind)` key. Delivery defaults
+to the non-network `log` driver; `MAIL_DRIVER=stub` disables even logging.
+Failures remain queued and are retried by a later run. Daily delivery is
+limited by `MAIL_DAILY_CAP`, and every maintenance cron uses a named MySQL
+`GET_LOCK` to prevent concurrent workers.

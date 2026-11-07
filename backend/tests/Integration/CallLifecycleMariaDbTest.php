@@ -17,12 +17,18 @@ final class CallLifecycleMariaDbTest extends TestCase
 
     protected function setUp(): void
     {
+        $host = getenv('DB_HOST') ?: '127.0.0.1';
+        $port = (int) (getenv('DB_PORT') ?: 3306);
+        $name = getenv('DB_NAME') ?: 'tolkora';
+        $user = getenv('DB_USER') ?: 'root';
+        $pass = getenv('DB_PASS') ?: '';
         $this->pdo = new PDO(
-            'mysql:host=127.0.0.1;port=3306;dbname=tolkora;charset=utf8mb4',
-            'root',
-            '',
+            sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4', $host, $port, $name),
+            $user,
+            $pass,
             [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
         );
+        $this->pdo->exec('DELETE FROM global_usage_daily WHERE usage_date = CURRENT_DATE');
         $this->userPublicId = Ulid::generate();
         $statement = $this->pdo->prepare(
             'INSERT INTO users(public_id,google_sub,email,name) VALUES(?,?,?,?)'

@@ -8,4 +8,25 @@ PHP 8.2 no-framework API foundation. Configure `backend/.env`, install Composer 
 - InnoDB schema with foreign keys and cascade deletion.
 
 ## Known limitations
-Google token verification, DB-backed session handler, quota/call accounting, rate-limit persistence, remaining CRUD endpoints, migrations beyond the base schema, and automated test infrastructure are intentionally pending. The login endpoint fails closed with 501 until Google verification is configured.
+Google token verification and the login endpoint remain intentionally incomplete;
+the login endpoint fails closed with 501 until Google verification is configured.
+
+## Verification commands
+
+From `backend/`, install dependencies and run the same checks as CI:
+
+```sh
+composer install --no-interaction --prefer-dist
+composer validate --strict
+composer audit
+php bin/migrate
+vendor/bin/phpunit
+vendor/bin/phpstan analyse
+vendor/bin/phpcs --warning-severity=0
+```
+
+CI runs these commands against a real MySQL 8 service. Local database, CPU,
+RAM, PHP-FPM worker capacity and network limits are not verified by these
+commands. For measured mixed traffic, see
+[`tests/load/README.md`](tests/load/README.md); do not infer capacity from an
+unexecuted or differently configured local run.
