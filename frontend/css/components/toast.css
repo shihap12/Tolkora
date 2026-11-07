@@ -1,1 +1,1 @@
-﻿/* components\toast.css: styles placeholder. */
+.toast { background: #19223a; border: 1px solid var(--line); border-radius: 10px; bottom: 20px; color: var(--muted-bright); display: none; left: 50%; padding: 11px 16px; position: fixed; transform: translateX(-50%); z-index: 9; }.toast:not(:empty) { display: block; }

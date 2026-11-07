@@ -1,1 +1,1 @@
-﻿/* components\correction-card.css: styles placeholder. */
+.correction-card { background: rgba(255,255,255,.035); border: 1px solid var(--line); border-left: 2px solid var(--violet); border-radius: 12px; padding: 12px; }.correction-card del { color: #e88799; display: block; font-size: .75rem; line-height: 1.4; }.correction-card strong { color: #6fe4ba; display: block; font-size: .78rem; line-height: 1.5; margin-top: 4px; }.correction-card p { color: #8490a8; font-size: .7rem; line-height: 1.5; margin: 7px 0 0; }

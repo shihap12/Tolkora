@@ -1,2 +1,68 @@
-﻿<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Tolkora</title></head><body><!-- app.html: page entry point placeholder. --></body></html>
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b15">
+  <title>Practice room | Tolkora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base/variables.css">
+  <link rel="stylesheet" href="css/base/themes.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/layout/app-layout.css">
+  <link rel="stylesheet" href="css/layout/sidebar-main.css">
+  <link rel="stylesheet" href="css/layout/sidebar-corrections.css">
+  <link rel="stylesheet" href="css/layout/chat-area.css">
+  <link rel="stylesheet" href="css/components/conversation-list.css">
+  <link rel="stylesheet" href="css/components/message.css">
+  <link rel="stylesheet" href="css/components/composer.css">
+  <link rel="stylesheet" href="css/components/correction-card.css">
+  <link rel="stylesheet" href="css/components/toast.css">
+</head>
+<body class="app-page">
+  <div class="app-shell" data-app-shell>
+    <aside class="sidebar-main" data-sidebar>
+      <a class="app-brand" href="index.html"><img src="Talkora.svg" alt=""><span>Tolkora</span></a>
+      <button class="new-conversation" data-new-conversation><span>+</span> New conversation</button>
+      <div class="conversation-heading"><span>Recent practice</span><span data-conversation-count>0</span></div>
+      <nav class="conversation-list" data-conversation-list aria-label="Conversations"></nav>
+      <div class="sidebar-main__bottom">
+        <div class="usage-card"><div class="usage-card__top"><span>Daily practice</span><strong data-usage-label>—</strong></div><div class="usage-bar"><span data-usage-bar></span></div><small data-usage-copy>Loading your usage…</small></div>
+        <button class="profile-button" data-profile-button><span class="profile-avatar" data-profile-avatar>?</span><span data-profile-name>Loading profile</span><span class="profile-chevron">⌄</span></button>
+        <button class="logout-button" data-logout>Sign out</button>
+      </div>
+    </aside>
+    <main class="chat-area">
+      <header class="chat-header">
+        <button class="mobile-menu" data-mobile-menu aria-label="Open menu">☰</button>
+        <div><span class="chat-header__eyebrow">English practice room</span><h1 data-chat-title>Start a new conversation</h1></div>
+        <div class="chat-header__actions"><span class="online-pill"><i></i> Ready to practice</span><button class="icon-button" data-clear-chat aria-label="Clear conversation">⋯</button></div>
+      </header>
+      <section class="message-stage" data-message-stage>
+        <div class="empty-state" data-empty-state><div class="empty-state__icon">✦</div><h2>What would you like to talk about?</h2><p>Choose a topic or start with a simple hello. Your corrections will appear beside the conversation.</p><div class="topic-chips"><button data-topic="Travel">Travel</button><button data-topic="Daily life">Daily life</button><button data-topic="Job interview">Job interview</button></div></div>
+        <div class="message-list" data-message-list aria-live="polite"></div>
+        <div class="typing-indicator" data-typing><span></span><span></span><span></span><em>Tolkora is thinking</em></div>
+      </section>
+      <form class="composer" data-composer><div class="composer__hint">Practice naturally. Mistakes are welcome.</div><div class="composer__row"><textarea data-message-input rows="1" maxlength="4000" placeholder="Write what you want to say…" aria-label="Message"></textarea><button class="send-button" type="submit" aria-label="Send message">↑</button></div><div class="composer__meta"><span>Press Enter to send · Shift + Enter for a new line</span><button type="button" class="voice-button" data-voice-button>◉ Voice practice <small>soon</small></button></div></form>
+    </main>
+    <aside class="sidebar-corrections" data-corrections-panel><div class="corrections-head"><div><span class="chat-header__eyebrow">Your progress</span><h2>Gentle corrections</h2></div><span class="correction-count" data-correction-count>0</span></div><p class="corrections-intro">Small notes to help you sound more natural — never interrupting your flow.</p><div class="correction-list" data-correction-list><div class="correction-empty">Corrections will appear here after your first message.</div></div><div class="correction-tip"><span>✦</span><p><strong>Keep going.</strong><br>Fluency grows through practice, not perfection.</p></div></aside>
+  </div>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+  <script src="js/config.js"></script>
+  <script src="js/core/api-client.js"></script>
+  <script src="js/core/state.js"></script>
+  <script src="js/utils/dom.js"></script>
+  <script src="js/auth/session-guard.js"></script>
+  <script src="js/conversations/conversation-service.js"></script>
+  <script src="js/conversations/conversation-list.js"></script>
+  <script src="js/chat/message-renderer.js"></script>
+  <script src="js/chat/chat-service.js"></script>
+  <script src="js/chat/composer.js"></script>
+  <script src="js/corrections/corrections-view.js"></script>
+  <script src="js/usage/usage-meter.js"></script>
+  <script src="js/auth/logout.js"></script>
+  <script src="js/layout/layout-controller.js"></script>
+</body>
+</html>
