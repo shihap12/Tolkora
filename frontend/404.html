@@ -1,1 +1,73 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found | Tolkora</title><link rel="stylesheet" href="css/base/variables.css"><link rel="stylesheet" href="css/base/themes.css"><style>body{align-items:center;display:flex;justify-content:center;min-height:100vh;text-align:center}.box{max-width:420px;padding:24px}.box h1{font:700 7rem var(--font-display);letter-spacing:-.1em;margin:0;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;color:transparent}.box p{color:var(--muted)}a{color:var(--cyan)}</style></head><body><main class="box"><h1>404</h1><p>This page wandered off. Let’s get you back to practice.</p><a href="index.html">Return to Tolkora</a></main></body></html>
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Not Found | Tolkora</title>
+  <link rel="icon" type="image/svg+xml" href="Talkora.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base/variables.css">
+  <link rel="stylesheet" href="css/base/themes.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 24px;
+      background: var(--bg-deep);
+      position: relative;
+    }
+    .box {
+      max-width: 440px;
+      padding: 40px 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .box h1 {
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 15vw, 8rem);
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      margin: 0;
+      color: var(--accent-violet);
+    }
+    .box p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin: 16px 0 28px;
+      line-height: 1.6;
+    }
+    .return-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      background: var(--text-main);
+      color: var(--bg-deep);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      min-height: 44px;
+    }
+    .return-link:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <h1>404</h1>
+    <p>This room doesn’t exist. Let’s get you back to speaking practice.</p>
+    <a class="return-link" href="index.html">Return to Tolkora</a>
+  </main>
+</body>
+</html>

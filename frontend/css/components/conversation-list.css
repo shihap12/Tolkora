@@ -1,1 +1,59 @@
-.conversation-list { display: flex; flex-direction: column; gap: 4px; margin-top: 13px; overflow: auto; }.conversation-item { align-items: center; background: transparent; border: 1px solid transparent; border-radius: 10px; color: #aab3c9; cursor: pointer; display: flex; font-size: .8rem; gap: 8px; overflow: hidden; padding: 11px 10px; text-align: left; text-overflow: ellipsis; white-space: nowrap; width: 100%; }.conversation-item span { overflow: hidden; text-overflow: ellipsis; }.conversation-item small { color: #68728b; font-size: .65rem; margin-left: auto; }.conversation-item:hover, .conversation-item.is-active { background: rgba(73,116,255,.13); border-color: rgba(95,134,255,.2); color: var(--ink); }
+/* ==========================================================================
+   Conversation List
+   ========================================================================== */
+
+.conversation-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  min-height: 44px;
+  text-decoration: none;
+  width: 100%;
+}
+
+.conversation-item:hover {
+  background: #ffffff;
+  border-color: var(--line-dim);
+  color: var(--text-main);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.conversation-item.is-active {
+  background: #ffffff;
+  border-color: var(--line-mid);
+  color: var(--text-bright);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+.conversation-item span,
+.conversation-item__title {
+  flex: 1;
+  font-size: 0.84rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  text-align: left;
+}
+
+[dir="rtl"] .conversation-item span,
+[dir="rtl"] .conversation-item__title {
+  text-align: right;
+}
+
+.conversation-item small,
+.conversation-item__date {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}

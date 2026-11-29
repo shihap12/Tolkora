@@ -3,5 +3,5 @@
 declare(strict_types=1);
 
 return [
-    'driver' => getenv('MAIL_DRIVER') ?: 'log',
+    'driver' => \Tolkora\Core\Env::get('MAIL_DRIVER') ?: 'log',
 ];

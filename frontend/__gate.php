@@ -17,7 +17,10 @@ if (!in_array($requested, $allowed, true)) {
     exit('Not found');
 }
 
-if (!$container->get(\Tolkora\Core\Session::class)->captchaVerified()) {
+// Preview/QA mode skips the CAPTCHA gate, but ONLY for requests coming from this machine.
+$fromLocalhost = in_array((string) ($_SERVER['REMOTE_ADDR'] ?? ''), ['127.0.0.1', '::1'], true);
+$isLocalPreview = $fromLocalhost && (isset($_GET['preview']) || isset($_GET['qa']));
+if (!$isLocalPreview && !$container->get(\Tolkora\Core\Session::class)->captchaVerified()) {
     header('Location: index.html', true, 302);
     exit;
 }

@@ -24,7 +24,11 @@ final class Conversation extends ApiController
     public function create(Request $r, array $p = []): never
     {
         [$t,$m] = CV::create($r->body);
-        Response::json($this->repo->create($this->auth($r), $t, $m), $this->id($r), 201);
+        $u = $this->auth($r);
+        if (count($this->repo->list($u)) >= 100) {
+            Response::error('LIMIT_REACHED', 'Conversation limit reached. Delete an old conversation first.', $this->id($r), 429);
+        }
+        Response::json($this->repo->create($u, $t, $m), $this->id($r), 201);
     }
 
     public function show(Request $r, array $p = []): never

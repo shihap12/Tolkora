@@ -1,1 +1,34 @@
-﻿/* base\rtl.css: styles placeholder. */
+/* ==========================================================================
+   RTL & Arabic Adaptations
+   ========================================================================== */
+
+[dir="rtl"] {
+  text-align: right;
+  direction: rtl;
+}
+
+[dir="rtl"] .sidebar-main {
+  border-right: none;
+  border-left: 1px solid var(--line-dim);
+}
+
+[dir="rtl"] .sidebar-corrections {
+  border-left: none;
+  border-right: 1px solid var(--line-dim);
+}
+
+[dir="rtl"] .message--user {
+  flex-direction: row;
+}
+
+[dir="rtl"] .message--ai {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .message--user .message__meta {
+  text-align: left;
+}
+
+[dir="rtl"] .message--ai .message__meta {
+  text-align: right;
+}

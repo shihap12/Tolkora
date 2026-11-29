@@ -1,0 +1,72 @@
+body {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 32px 20px;
+  background: var(--bg-deep);
+  position: relative;
+}
+body::before {
+  content: "";
+  position: fixed;
+  top: -10%;
+  left: 30%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.06), transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+}
+.privacy {
+  background: var(--bg-surface);
+  border: 1px solid var(--line-bright);
+  border-radius: var(--radius-lg);
+  max-width: 680px;
+  width: 100%;
+  padding: clamp(28px, 6vw, 56px);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  z-index: 1;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  margin-bottom: 24px;
+  transition: color 0.2s ease;
+  min-height: 44px;
+}
+.back-link:hover {
+  color: var(--accent-violet);
+}
+.privacy h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.privacy h1 em {
+  color: var(--accent-violet);
+  font-style: normal;
+}
+.privacy p, .privacy li {
+  color: var(--text-muted);
+  line-height: 1.7;
+  font-size: 0.94rem;
+}
+.privacy h2 {
+  margin-top: 32px;
+  margin-bottom: 12px;
+  font-size: 1.25rem;
+  color: var(--text-main);
+}
+.privacy ul {
+  margin: 12px 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

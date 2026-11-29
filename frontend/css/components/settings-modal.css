@@ -1,12 +1,144 @@
-.modal-backdrop { align-items: center; background: rgba(2, 5, 12, .76); display: flex; inset: 0; justify-content: center; padding: 20px; position: fixed; z-index: 8; }
-.modal-backdrop[hidden] { display: none; }
-.settings-modal { background: #10182b; border: 1px solid rgba(106, 137, 231, .3); border-radius: 22px; box-shadow: 0 30px 100px rgba(0, 0, 0, .5); max-width: 500px; padding: 30px; position: relative; width: 100%; }
-.settings-modal h2 { font-size: 2rem; margin: 7px 0 24px; }
-.modal-close { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 1.7rem; position: absolute; right: 18px; top: 14px; }
-.settings-row { align-items: center; border-top: 1px solid var(--line); display: flex; gap: 20px; justify-content: space-between; padding: 18px 0; }
-.settings-row strong, .settings-row small { display: block; }
-.settings-row small { color: var(--muted); font-size: .73rem; margin-top: 5px; }
-.settings-row select, .settings-row input { background: #17213a; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); max-width: 180px; padding: 9px; }
-.settings-save { background: linear-gradient(135deg, var(--blue), var(--violet)); border: 0; border-radius: 9px; color: #fff; cursor: pointer; margin-top: 10px; padding: 11px 16px; }
-.settings-modal hr { border: 0; border-top: 1px solid var(--line); margin: 25px 0 15px; }
-.danger-button { background: none; border: 0; color: #ff8295; cursor: pointer; padding: 5px 0; }
+/* ==========================================================================
+   Settings Modal
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 19, 23, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+  animation: fade-in 0.2s ease;
+}
+
+.modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.settings-modal {
+  background: #ffffff;
+  border: 1px solid var(--line-mid);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  width: 100%;
+  max-width: 480px;
+  position: relative;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--line-dim);
+  border-radius: var(--radius-sm);
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+  color: var(--text-main);
+  background: rgba(0, 0, 0, 0.04);
+  border-color: var(--line-bright);
+}
+
+.settings-modal h2 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.settings-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.settings-row div strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--text-main);
+}
+
+.settings-row div small {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.settings-row select,
+.settings-row input {
+  background: var(--bg-deep);
+  border: 1px solid var(--line-mid);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  color: var(--text-main);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+  min-height: 44px;
+}
+
+.settings-row select:focus,
+.settings-row input:focus {
+  border-color: var(--brand-green);
+}
+
+.settings-save {
+  padding: 12px 18px;
+  background: #111317;
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px;
+  transition: all 0.2s ease;
+}
+
+.settings-save:hover {
+  background: var(--brand-green);
+  transform: translateY(-1px);
+}
+
+.settings-modal hr {
+  border: none;
+  border-top: 1px solid var(--line-dim);
+  margin: 4px 0;
+}
+
+.danger-button {
+  background: transparent;
+  border: 1px solid rgba(244, 63, 94, 0.25);
+  color: var(--accent-rose);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  cursor: pointer;
+  min-height: 44px;
+  transition: all 0.2s ease;
+}
+
+.danger-button:hover {
+  background: rgba(244, 63, 94, 0.08);
+  border-color: var(--accent-rose);
+}

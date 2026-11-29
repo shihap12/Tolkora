@@ -121,16 +121,21 @@ final class CallLifecycle
     {
         $uid = $this->lockUserRead($userId);
         $now = $this->clock->now();
-        $start = $now->modify('first day of this month')->format('Y-m-d 00:00:00');
+        $start = $this->periodStart($now);
         $q = $this->pdo->prepare("SELECT COALESCE(SUM(CASE WHEN entry_type='allowance' THEN seconds ELSE 0 END),0) allowance, COALESCE(SUM(seconds),0) balance FROM usage_ledger WHERE user_id=:uid AND created_at>=:start");
         $q->execute(['uid' => $uid, 'start' => $start]);
         $row = $q->fetch() ?: ['allowance' => 0, 'balance' => 0];
-        return ['allowance_seconds' => (int)$row['allowance'], 'remaining_seconds' => max(0, (int)$row['balance']), 'reset_date' => $now->modify('first day of next month')->format('Y-m-d')];
+        if ((int)$row['allowance'] === 0) {
+            // No allowance entry yet in this period (it is created on the first call): show the full allowance.
+            $full = (int)$this->config->get('limits.free_seconds_per_period', 108000);
+            $row = ['allowance' => $full, 'balance' => $full + (int)$row['balance']];
+        }
+        return ['allowance_seconds' => (int)$row['allowance'], 'remaining_seconds' => max(0, (int)$row['balance']), 'reset_date' => $this->nextReset($now)];
     }
 
     public function settleOrphans(int $ageSeconds = 120): int
     {
-        $q = $this->pdo->prepare("SELECT cs.public_id,u.public_id AS user_public FROM call_sessions cs JOIN users u ON u.id=cs.user_id WHERE cs.status='active' AND cs.started_at < (UTC_TIMESTAMP() - INTERVAL :age SECOND)");
+        $q = $this->pdo->prepare("SELECT cs.public_id,u.public_id AS user_public FROM call_sessions cs JOIN users u ON u.id=cs.user_id WHERE cs.status='active' AND DATE_ADD(cs.started_at, INTERVAL (cs.reserved_seconds + :age) SECOND) < UTC_TIMESTAMP()");
         $q->bindValue('age', $ageSeconds, PDO::PARAM_INT);
         $q->execute();
         $count = 0;
@@ -217,18 +222,31 @@ final class CallLifecycle
         $x = $q->fetch();
         return is_array($x) ? $x : null;
     }
+    /** Allowance periods are the 1st-15th and the 16th-end of each month (reset roughly every 15 days). */
+    private function periodStart(\DateTimeImmutable $now): string
+    {
+        $day = (int)$now->format('j') >= 16 ? 16 : 1;
+        return $now->setDate((int)$now->format('Y'), (int)$now->format('n'), $day)->format('Y-m-d 00:00:00');
+    }
+    private function nextReset(\DateTimeImmutable $now): string
+    {
+        if ((int)$now->format('j') < 16) {
+            return $now->setDate((int)$now->format('Y'), (int)$now->format('n'), 16)->format('Y-m-d');
+        }
+        return $now->modify('first day of next month')->format('Y-m-d');
+    }
     private function ensureAllowance(int $uid, \DateTimeImmutable $now): void
     {
         $q = $this->pdo->prepare("SELECT COUNT(*) FROM usage_ledger WHERE user_id=:uid AND entry_type='allowance' AND created_at>=:start");
-        $q->execute(['uid' => $uid,'start' => $now->modify('first day of this month')->format('Y-m-d 00:00:00')]);
+        $q->execute(['uid' => $uid,'start' => $this->periodStart($now)]);
         if (!(int)$q->fetchColumn()) {
-            $this->entry($uid, null, 'allowance', (int)$this->config->get('limits.free_seconds_per_month', 1800));
+            $this->entry($uid, null, 'allowance', (int)$this->config->get('limits.free_seconds_per_period', 108000));
         }
     }
     private function ledgerBalance(int $uid, \DateTimeImmutable $now): int
     {
         $q = $this->pdo->prepare("SELECT COALESCE(SUM(seconds),0) FROM usage_ledger WHERE user_id=:uid AND created_at>=:start");
-        $q->execute(['uid' => $uid,'start' => $now->modify('first day of this month')->format('Y-m-d 00:00:00')]);
+        $q->execute(['uid' => $uid,'start' => $this->periodStart($now)]);
         return(int)$q->fetchColumn();
     }
     private function entry(int $uid, ?int $call, string $type, int $seconds): void

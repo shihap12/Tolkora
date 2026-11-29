@@ -1,3 +1,0 @@
-CREATE USER 'tolkora_app'@'localhost' IDENTIFIED BY 'REPLACE_WITH_A_SECRET';
-GRANT SELECT, INSERT, UPDATE, DELETE ON `tolkora`.* TO 'tolkora_app'@'localhost';
-FLUSH PRIVILEGES;

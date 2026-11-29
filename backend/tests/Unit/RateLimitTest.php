@@ -52,4 +52,56 @@ final class RateLimitTest extends TestCase
         self::assertSame('198.51.100.1', $method->invoke($limiter, $spoofed));
         self::assertSame('203.0.113.8', $method->invoke($limiter, $trusted));
     }
+
+    public function testChatIsCappedPerDayPerUser(): void
+    {
+        $limiter = new RateLimit($this->pdo, new Config(['security' => ['trusted_proxies' => []], 'limits' => ['chat_messages_per_day' => 3]]));
+        $request = new Request('POST', '/api/v1/chat', ['x-request-id' => 'test'], [], [], null, [], '198.51.100.20');
+        for ($i = 0; $i < 3; $i++) {
+            $limiter->enforce($request, 'user-a');
+        }
+        try {
+            $limiter->enforce($request, 'user-a');
+            self::fail('Expected daily limit exception');
+        } catch (Http $exception) {
+            self::assertSame(429, $exception->status);
+            self::assertSame('DAILY_LIMIT_REACHED', $exception->errorCode);
+        }
+        // another user (different IP) is not affected
+        $limiter->enforce(new Request('POST', '/api/v1/chat', ['x-request-id' => 'test'], [], [], null, [], '198.51.100.21'), 'user-b');
+        self::assertTrue(true);
+    }
+
+    public function testChatBurstLimitIsTwentyPerMinute(): void
+    {
+        $limiter = new RateLimit($this->pdo, new Config(['security' => ['trusted_proxies' => []], 'limits' => ['chat_messages_per_day' => 1000]]));
+        $request = new Request('POST', '/api/v1/chat', ['x-request-id' => 'test'], [], [], null, [], '198.51.100.30');
+        for ($i = 0; $i < 20; $i++) {
+            $limiter->enforce($request, 'user-c');
+        }
+        $this->expectException(Http::class);
+        $limiter->enforce($request, 'user-c');
+    }
+
+    public function testVoiceTurnsHaveTheirOwnDailyCounter(): void
+    {
+        $cfg = new Config(['security' => ['trusted_proxies' => []], 'limits' => ['chat_messages_per_day' => 2, 'voice_messages_per_day' => 5, 'rate' => ['chat' => [100, 60], 'voice' => [100, 60]]]]);
+        $limiter = new RateLimit($this->pdo, $cfg);
+        $text = new Request('POST', '/api/v1/chat', ['x-request-id' => 't'], [], ['message' => 'typed'], null, [], '198.51.100.40');
+        $voice = new Request('POST', '/api/v1/chat', ['x-request-id' => 't'], [], ['message' => 'spoken', 'source' => 'voice'], null, [], '198.51.100.40');
+        $limiter->enforce($text, 'user-x');
+        $limiter->enforce($text, 'user-x');
+        try {
+            $limiter->enforce($text, 'user-x');
+            self::fail('typed messages should be capped at 2 per day');
+        } catch (Http $e) {
+            self::assertSame('DAILY_LIMIT_REACHED', $e->errorCode);
+        }
+        // voice is untouched by the typed-message cap, and has its own (bigger) one
+        for ($i = 0; $i < 5; $i++) {
+            $limiter->enforce($voice, 'user-x');
+        }
+        $this->expectException(Http::class);
+        $limiter->enforce($voice, 'user-x');
+    }
 }

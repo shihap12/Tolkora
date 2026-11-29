@@ -1,10 +1,61 @@
-* { box-sizing: border-box; }
-html, body { min-height: 100%; }
-body { margin: 0; background: var(--night); color: var(--ink); font-family: var(--font-body); }
-body.captcha-guard-pending { visibility: hidden; }
-button, input { font: inherit; }
-a { color: inherit; }
-[data-theme="dark"] { --night: #101010; --ink: #f5f7ff; --muted: #a4afbd; --muted-bright: #d7dce5; --panel: #171717; --panel-soft: rgba(30, 30, 30, .78); --line: rgba(255, 255, 255, .12); --cyan: #51a0c7; --gold: #fcbe11; --blue: #51a0c7; --violet: #246788; }
-[data-theme="dark"] body, [data-theme="dark"] .app-page { background: var(--night); color: var(--ink); }
-[data-theme="dawn"] .app-page { background: #f3f1ec; color: #101010; }
-.glass-surface { backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%); background: rgba(255, 255, 255, .68); border: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 10px 35px rgba(81, 160, 199, .12), inset 0 1px 2px rgba(255, 255, 255, .95); }
+/* ==========================================================================
+   Tolkora Themes & Global Surface Reset
+   ========================================================================== */
+
+html, body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.captcha-guard-pending {
+  visibility: hidden;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+[data-theme="dark"], body {
+  --night: #111317;
+  --ink: #14161b;
+  --panel: #ffffff;
+  --panel-soft: rgba(255, 255, 255, 0.9);
+  --line: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dawn"] {
+  --bg-deep: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-raised: #f1f5f9;
+  --bg-card: rgba(255, 255, 255, 0.9);
+  --bg-card-hover: rgba(241, 245, 249, 0.98);
+  --bg-glass: rgba(255, 255, 255, 0.9);
+  --line-dim: rgba(0, 0, 0, 0.08);
+  --line-mid: rgba(0, 0, 0, 0.14);
+  --line-bright: rgba(0, 0, 0, 0.20);
+  --text-main: #0f172a;
+  --text-muted: #334155;
+  --text-dim: #64748b;
+  --text-bright: #020617;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

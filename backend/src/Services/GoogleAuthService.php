@@ -24,9 +24,13 @@ final class GoogleAuthService
         }
         $token = $request->body['id_token'] ?? null;
         $csrf = $request->body['g_csrf_token'] ?? null;
+        $sessionCsrfValid = $this->session->validCsrf($request->headers['x-csrf-token'] ?? null);
+        $googleCsrfValid = is_string($csrf)
+            && $csrf !== ''
+            && hash_equals((string) ($request->cookies['g_csrf_token'] ?? ''), $csrf);
         if (
-            !is_string($token) || $token === '' || !is_string($csrf)
-            || $csrf === '' || !hash_equals((string) ($request->cookies['g_csrf_token'] ?? ''), $csrf)
+            !is_string($token) || $token === ''
+            || (!$sessionCsrfValid && !$googleCsrfValid)
         ) {
             throw new Http('CSRF_INVALID', 'CSRF validation failed', 403);
         }

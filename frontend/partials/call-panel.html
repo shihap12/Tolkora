@@ -1,1 +1,28 @@
-﻿<!-- call-panel.html: reusable frontend partial placeholder. -->
+<div class="call-panel" data-call-panel hidden role="dialog" aria-modal="true" aria-label="Live Voice Call">
+  <div class="call-panel__top">
+    <div class="call-panel__badge">
+      <i></i> Live Voice Soundstage
+    </div>
+    <h2 class="call-panel__title">Tolkora English Practice</h2>
+    <div class="call-panel__timer" data-call-timer>00:00</div>
+  </div>
+
+  <div class="call-panel__visualizer-stage">
+    <div class="call-panel__visualizer">
+      <span class="core">◉</span>
+    </div>
+    <div class="harmonic-waveform" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="call-panel__status" data-call-status>Listening to your voice…</div>
+  </div>
+
+  <div class="call-panel__controls">
+    <button type="button" class="call-button call-button--mute" data-call-mute aria-label="Tap to speak" title="Tap to Speak / Send">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+    </button>
+    <button type="button" class="call-button call-button--end" data-call-end aria-label="End call" title="End Practice Session">
+      ⏹
+    </button>
+  </div>
+</div>

@@ -11,9 +11,10 @@ $result = $container->get(CronLock::class)->run(
     static function () use ($container): int {
         $pdo = $container->get(PDO::class);
         $config = $container->get(\Tolkora\Core\Config::class);
-        $seconds = (int) $config->get('limits.free_seconds_per_month', 1800);
-        $start = (new DateTimeImmutable('now', new DateTimeZone('UTC')))
-            ->modify('first day of this month')->format('Y-m-d 00:00:00');
+        $seconds = (int) $config->get('limits.free_seconds_per_period', 108000);
+        $now = new DateTimeImmutable('now', new DateTimeZone('UTC'));
+        $day = (int) $now->format('j') >= 16 ? 16 : 1;
+        $start = $now->setDate((int) $now->format('Y'), (int) $now->format('n'), $day)->format('Y-m-d 00:00:00');
         $users = $pdo->query('SELECT id FROM users');
         $insert = $pdo->prepare(
             "INSERT INTO usage_ledger(user_id, entry_type, seconds)

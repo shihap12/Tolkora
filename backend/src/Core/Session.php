@@ -6,6 +6,10 @@ namespace Tolkora\Core;
 
 final class Session
 {
+    public function __construct(private int $lifetime = 604800)
+    {
+    }
+
     public function start(): void
     {
         if (session_status() === PHP_SESSION_ACTIVE) {
@@ -13,12 +17,21 @@ final class Session
         }
 
         $secure = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+        $lifetime = $this->lifetime; // absolute lifetime (config session.absolute_seconds)
+        ini_set('session.gc_maxlifetime', (string) $lifetime);
         session_name('tolkora_sid');
+        $cookiePath = '/';
+        $scriptName = (string) ($_SERVER['SCRIPT_NAME'] ?? '');
+        if (str_starts_with($scriptName, '/tolkora/')) {
+            $cookiePath = '/tolkora/';
+        }
+
         session_set_cookie_params([
+            'lifetime' => $lifetime,
             'secure' => $secure,
             'httponly' => true,
             'samesite' => 'Lax',
-            'path' => '/',
+            'path' => $cookiePath,
         ]);
         session_start();
     }
@@ -37,18 +50,10 @@ final class Session
 
     public function logout(): void
     {
-        $_SESSION = [];
-        if (ini_get('session.use_cookies')) {
-            $params = session_get_cookie_params();
-            setcookie(session_name(), '', [
-                'expires' => 1,
-                'path' => $params['path'],
-                'secure' => (bool) $params['secure'],
-                'httponly' => true,
-                'samesite' => 'Lax',
-            ]);
-        }
-        session_destroy();
+        unset($_SESSION['user_id'], $_SESSION['last_activity']);
+        // Keep captcha verification valid so user returns to login.html without repeating captcha
+        $_SESSION['captcha_verified_at'] = time();
+        session_regenerate_id(true);
     }
 
     public function csrf(): string
@@ -73,8 +78,12 @@ final class Session
 
     public function captchaVerified(): bool
     {
+        if ($this->userId() !== null) {
+            return true;
+        }
+
         $verifiedAt = (int) ($_SESSION['captcha_verified_at'] ?? 0);
 
-        return $verifiedAt > 0 && $verifiedAt >= time() - 1800;
+        return $verifiedAt > 0 && $verifiedAt >= time() - (86400 * 7); // 7 days for guests
     }
 }

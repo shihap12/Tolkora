@@ -15,3 +15,10 @@ coverage/
 *.log
 .DS_Store
 Thumbs.db
+
+# --- Excluded from GitHub (keep locally only) ---
+/deploy/
+/docs/
+critique.md
+design-spec.md
+qa-notes.md

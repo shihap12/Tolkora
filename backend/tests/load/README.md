@@ -49,3 +49,21 @@ On 2026-11-07, using Windows 11, 12 reported CPU cores, PHP 8.2.12,
 MariaDB 10.4, and the PHP development server, 60 requests at concurrency 10
 reported p95 **1664.49 ms** and **0.00%** errors. This is not a production
 capacity claim and is not comparable to the brief's PHP-FPM target.
+
+---
+
+# Capacity checks with Apache Bench (ab)
+
+Reusable checks that show how the API behaves under many simultaneous requests.
+They create a **temporary test user** with its own session and a few conversations, and always delete it (and restore
+`backend/.env`) when they finish. Run them against a development database only.
+
+| Script | What it measures |
+|---|---|
+| `bash bench.sh "label" 20 800` | requests/second and latency (mean, p50, p99) of `/health`, `/csrf`, `/me`, `/usage`, `/conversations` and a conversation's messages, with `ab` (Apache Bench), concurrency 20, 800 requests per endpoint |
+| `bash chatbench.sh 1.5` | `POST /chat` at concurrency 20 / 50 / 100 / 150 / 200 against `mock_gemini.py`, a fake Gemini that answers after 1.5 s (no API quota spent) |
+
+Requirements: Apache Bench (`ab`, bundled with XAMPP), PHP CLI, Python 3, bash (Git Bash on Windows).
+Override the tool paths with `PHP_BIN` and `AB_BIN`.
+The scripts temporarily raise the rate limits through `.env` (`RATE_API_PER_MIN`, `RATE_CHAT_PER_MIN`, `CHAT_MESSAGES_PER_DAY`)
+and point `GEMINI_API_BASE` at the mock, so the limiter does not hide the server's real capacity.

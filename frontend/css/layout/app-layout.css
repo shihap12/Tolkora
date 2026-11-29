@@ -1,4 +1,175 @@
-.app-page { background: #070b15; min-height: 100vh; }.app-shell { display: grid; grid-template-columns: 280px minmax(0, 1fr) 310px; min-height: 100vh; }.app-brand { align-items: center; color: var(--ink); display: flex; font: 700 1.18rem var(--font-display); gap: 10px; text-decoration: none; }.app-brand img { height: 30px; width: 30px; }
-.mobile-menu { display: none; }
-@media (max-width: 1180px) { .app-shell { grid-template-columns: 250px minmax(0, 1fr); }.sidebar-corrections { display: none; } }
-@media (max-width: 760px) { .app-shell { display: block; }.sidebar-main { background: #0a1020; box-shadow: 20px 0 70px rgba(0,0,0,.4); left: -290px; position: fixed; transition: left .3s ease; z-index: 4; }.sidebar-main.is-open { left: 0; }.mobile-menu { background: none; border: 0; color: var(--muted-bright); display: block; font-size: 1.25rem; padding: 0; }.chat-header { gap: 16px; } }
+/* ==========================================================================
+   App Shell & Dynamic Studio Layout (v2.0)
+   ========================================================================== */
+
+html, body.app-page {
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+}
+
+/* Clean ChatGPT-style canvas - no distracting color fog */
+body.app-page::before {
+  display: none;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr) 330px;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  z-index: 1;
+  transition: grid-template-columns var(--dur-normal) var(--ease-spring);
+}
+
+/* Left Sidebar Collapsed state on desktop */
+.app-shell.sidebar-collapsed {
+  grid-template-columns: 0px minmax(0, 1fr) 330px;
+}
+
+/* Right Corrections Drawer Collapsed state on desktop */
+.app-shell.corrections-collapsed {
+  grid-template-columns: 270px minmax(0, 1fr) 0px;
+}
+
+/* Both Collapsed state */
+.app-shell.sidebar-collapsed.corrections-collapsed {
+  grid-template-columns: 0px minmax(0, 1fr) 0px;
+}
+
+@media (max-width: 1240px) {
+  .app-shell {
+    grid-template-columns: 250px minmax(0, 1fr) 300px;
+  }
+  .app-shell.sidebar-collapsed {
+    grid-template-columns: 0px minmax(0, 1fr) 300px;
+  }
+  .app-shell.corrections-collapsed {
+    grid-template-columns: 250px minmax(0, 1fr) 0px;
+  }
+  .app-shell.sidebar-collapsed.corrections-collapsed {
+    grid-template-columns: 0px minmax(0, 1fr) 0px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .app-shell {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+  .app-shell.sidebar-collapsed {
+    grid-template-columns: 0px minmax(0, 1fr);
+  }
+  .app-shell.corrections-collapsed {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+  .app-shell.sidebar-collapsed.corrections-collapsed {
+    grid-template-columns: 0px minmax(0, 1fr);
+  }
+
+  .sidebar-corrections {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 340px;
+    z-index: 120;
+    transform: translateX(100%);
+    visibility: hidden;
+    pointer-events: none;
+    box-shadow: var(--shadow-lg);
+    transition: transform var(--dur-normal) var(--ease-spring), visibility var(--dur-normal) ease;
+  }
+
+  .sidebar-corrections.is-open {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-shell,
+  .app-shell.sidebar-collapsed,
+  .app-shell.corrections-collapsed {
+    grid-template-columns: 100%;
+  }
+
+  /* Left Sidebar Drawer on Mobile */
+  .sidebar-main {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 290px;
+    max-width: 85vw;
+    z-index: 200;
+    transform: translateX(-100%);
+    visibility: hidden;
+    pointer-events: none;
+    box-shadow: var(--shadow-lg);
+    transition: transform var(--dur-normal) var(--ease-spring), visibility var(--dur-normal) ease;
+  }
+
+  .sidebar-main.is-open {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  /* Right Corrections Bottom Sheet on Mobile */
+  .sidebar-corrections {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 75vh;
+    height: 75dvh;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    border-top: 1px solid var(--line-bright);
+    border-left: none;
+    transform: translateY(100%);
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 210;
+  }
+
+  .sidebar-corrections.is-open {
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+
+/* Backdrop for Mobile Drawers */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 150;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--dur-normal) ease, visibility var(--dur-normal) ease;
+}
+
+.drawer-backdrop.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}

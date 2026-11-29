@@ -12,11 +12,20 @@
 
   function verify(token) {
     setStatus('Verifying your access…', 'info');
-    window.TolkoraApi.csrf().then(function () {
-      return window.TolkoraApi.post('/captcha/verify', { 'cf-turnstile-response': token });
+    // Ensure fresh CSRF token is bound to the active session before verifying
+    window.TolkoraApi.csrf().then(function (csrf) {
+      return window.TolkoraApi.post('/captcha/verify', {
+        'cf-turnstile-response': token
+      }, {
+        'X-CSRF-Token': csrf
+      });
     }).then(function () {
-      document.querySelector('.captcha-gateway').classList.add('captcha-gateway--success');
-      window.setTimeout(function () { window.location.replace('login.html'); }, 1400);
+      // Check if user is already logged in
+      return window.TolkoraApi.get('/me').then(function () {
+        window.location.replace('app.html');
+      }).catch(function () {
+        window.location.replace('login.html');
+      });
     }).catch(function (error) {
       setStatus(error.message || 'The security check failed. Please try again.', 'error');
       if (window.turnstile) window.turnstile.reset();
@@ -43,5 +52,19 @@
     setStatus('Complete the check below to continue.', 'info');
   }
 
+  function checkExistingAccess() {
+    if (!window.TolkoraApi) return;
+    window.TolkoraApi.get('/captcha/status').then(function (res) {
+      if (res && res.verified) {
+        return window.TolkoraApi.get('/me').then(function () {
+          window.location.replace('app.html');
+        }).catch(function () {
+          window.location.replace('login.html');
+        });
+      }
+    }).catch(function () {});
+  }
+
+  checkExistingAccess();
   window.setTimeout(render, 300);
 }());

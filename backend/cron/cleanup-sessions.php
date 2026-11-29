@@ -14,6 +14,8 @@ $result = $container->get(CronLock::class)->run('tolkora:cleanup-sessions', stat
     );
     $now = time();
     $statement->execute(['now' => $now, 'idle_cutoff' => $now - $idle]);
+    // rate-limit buckets older than the longest window (24 h) are useless
+    $pdo->prepare('DELETE FROM rate_limits WHERE window_start < ?')->execute([$now - 172800]);
     return $statement->rowCount();
 });
 

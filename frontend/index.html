@@ -3,8 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3f1ec">
-  <title>Security check | Tolkora</title>
+  <title>Security Verification | Tolkora</title>
+
+  <!-- Favicon & Icons -->
+  <link rel="icon" type="image/svg+xml" href="Talkora.svg">
+  <link rel="alternate icon" type="image/png" href="Talkora.png">
+  <link rel="apple-touch-icon" href="Talkora.png">
+  <meta name="theme-color" content="#08090d">
+
+  <!-- Primary Meta Tags / SEO -->
+  <meta name="title" content="Tolkora — Acoustic English Practice">
+  <meta name="description" content="Tolkora provides an intimate, intelligent soundstage for spoken English fluency.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tolkora.com/">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -17,19 +29,20 @@
 <body class="landing-page">
   <main class="captcha-gateway">
     <div class="captcha-gateway__ambient"></div>
-    <div class="captcha-transition" data-captcha-transition aria-hidden="true">
-      <div class="captcha-transition__rings"></div>
-      <img src="Talkora.svg" alt="Tolkora" class="captcha-transition__logo">
-    </div>
     <section class="captcha-card" aria-labelledby="captcha-title">
-      <div class="captcha-card__brand"><img src="Talkora.svg" alt="Talkora"></div>
+      <div class="captcha-card__brand">
+        <img src="Talkora.svg" alt="Tolkora Emblem" width="140" height="48">
+      </div>
       <h1 id="captcha-title">Security check</h1>
-      <p>Complete the verification below to continue.</p>
-      <div class="captcha-status" data-captcha-status role="status" aria-live="polite">Loading security check…</div>
+      <p>Verify your connection to proceed into the practice studio.</p>
+      <div class="captcha-status" data-captcha-status role="status" aria-live="polite">Preparing secure access…</div>
       <div class="captcha-widget" data-captcha-widget></div>
-      <div class="captcha-card__footer"><span></span> Protected by Cloudflare Turnstile</div>
+      <div class="captcha-card__footer">
+        <span></span> Protected by Cloudflare Turnstile
+      </div>
     </section>
   </main>
+
   <script src="js/config.js"></script>
   <script src="js/core/api-client.js"></script>
   <script src="js/main.js"></script>

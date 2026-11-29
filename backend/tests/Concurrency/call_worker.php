@@ -21,7 +21,7 @@ $config = new Config([
     'app' => ['calls_enabled' => true],
     'gemini' => ['live_model' => 'test-model'],
     'limits' => [
-        'free_seconds_per_month' => 60,
+        'free_seconds_per_period' => 60,
         'max_call_seconds_per_segment' => 60,
         'global_daily_budget_seconds' => 60,
         'token_expiry_seconds' => 300,

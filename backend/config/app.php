@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 return [
-    'env' => getenv('APP_ENV') ?: 'production',
-    'debug' => filter_var(getenv('APP_DEBUG') ?: false, FILTER_VALIDATE_BOOLEAN),
-    'url' => getenv('APP_URL') ?: '',
-    'calls_enabled' => filter_var(getenv('CALLS_ENABLED') ?: false, FILTER_VALIDATE_BOOLEAN),
+    'env' => \Tolkora\Core\Env::get('APP_ENV') ?: 'production',
+    'debug' => filter_var(\Tolkora\Core\Env::get('APP_DEBUG') ?: false, FILTER_VALIDATE_BOOLEAN),
+    'url' => \Tolkora\Core\Env::get('APP_URL') ?: '',
+    'calls_enabled' => filter_var(\Tolkora\Core\Env::get('CALLS_ENABLED') ?: false, FILTER_VALIDATE_BOOLEAN),
 ];

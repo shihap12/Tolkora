@@ -45,7 +45,12 @@
       window.location.replace('index.html');
       return;
     }
-    window.setTimeout(start, 900);
+    // If user is already logged in, skip login page directly to app
+    return window.TolkoraApi.get('/me').then(function () {
+      window.location.replace('app.html');
+    }).catch(function () {
+      window.setTimeout(start, 900);
+    });
   }).catch(function () {
     window.location.replace('index.html');
   });

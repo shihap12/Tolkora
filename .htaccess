@@ -1,3 +1,48 @@
 Options -Indexes
 RewriteEngine On
+
+# Only index.html, frontend/ and backend/public/ are meant to be reachable from the web.
 RewriteRule ^backend/(?!public(?:/|$)) - [F,L]
+# Repository metadata, docs, deployment examples, QA artefacts
+RewriteRule ^(\.git|\.github|\.claude|docs|deploy|refs|screenshots|node_modules)(/|$) - [F,L]
+# Any dot-file or dot-folder anywhere (.git, .env, .gitignore ...) except .well-known
+RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+# Loose project files in the web root (README.md, notes, manifests ...)
+RewriteRule ^[^/]+\.(md|txt|json|lock|ya?ml|xml|dist|cache|log|bak)$ - [F,L]
+
+# Never serve these file types from anywhere in the tree
+<FilesMatch "\.(md|sql|example|lock|ya?ml|log|bak|ini|dist|cache|py|sh|ps1)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "microphone=(self), camera=(), geolocation=()"
+    Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+    # Do not advertise the PHP version
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+
+    # Landing / CAPTCHA page (static): only itself, fonts and Cloudflare Turnstile
+    <FilesMatch "^index\.html$">
+        Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; frame-src https://challenges.cloudflare.com; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'"
+    </FilesMatch>
+</IfModule>
+
+# ---- Performance: compress text assets and let browsers/CDN cache static files ----
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml text/plain
+</IfModule>
+<IfModule mod_expires.c>
+    ExpiresActive On
+    # app.bundle.js / app.bundle.css are loaded with ?v=<version>, so a changed version bypasses the cache
+    ExpiresByType application/javascript "access plus 30 days"
+    ExpiresByType text/javascript "access plus 30 days"
+    ExpiresByType text/css "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 7 days"
+    ExpiresByType image/png "access plus 7 days"
+    ExpiresByType font/woff2 "access plus 365 days"
+    ExpiresByType text/html "access plus 0 seconds"
+</IfModule>

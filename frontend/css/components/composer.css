@@ -1,1 +1,175 @@
-.composer { margin: 0 auto; max-width: 800px; padding: 0 24px 25px; width: 100%; }.composer__hint { color: #69738c; font-size: .7rem; margin-bottom: 9px; }.composer__row { align-items: flex-end; background: rgba(18,26,47,.88); border: 1px solid rgba(101,132,214,.27); border-radius: 17px; box-shadow: var(--shadow-glow); display: flex; gap: 9px; padding: 10px 10px 10px 16px; }.composer textarea { background: none; border: 0; color: var(--ink); line-height: 1.5; max-height: 160px; outline: 0; overflow: auto; resize: none; width: 100%; }.composer textarea::placeholder { color: #737f9b; }.send-button { background: linear-gradient(135deg, var(--blue), var(--violet)); border: 0; border-radius: 12px; color: #fff; cursor: pointer; font-size: 1.3rem; height: 40px; width: 40px; }.composer__meta { align-items: center; color: #606b84; display: flex; font-size: .68rem; justify-content: space-between; margin-top: 9px; }.voice-button { background: none; border: 0; color: #77829a; cursor: pointer; font-size: .7rem; }.voice-button small { background: rgba(43,217,245,.12); border-radius: 5px; color: var(--cyan); margin-left: 4px; padding: 3px 5px; }
+/* ==========================================================================
+   Composer: Floating High-Precision Speech Deck (v2.1)
+   Strict 4px/8px Spatial Scale · Typography >= 12px
+   ========================================================================== */
+
+.composer {
+  flex-shrink: 0;
+  padding: 8px 20px 16px;
+  background: linear-gradient(180deg, transparent, rgba(250, 244, 236, 0.96) 36%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  z-index: 10;
+  max-width: 860px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.composer__box {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid var(--line-mid);
+  border-radius: var(--radius-xl);
+  padding: 8px 12px 8px 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all var(--dur-fast) ease;
+}
+
+.composer__box:focus-within {
+  border-color: var(--brand-green);
+  box-shadow: 0 10px 30px rgba(4, 120, 87, 0.12), 0 0 0 3px rgba(4, 120, 87, 0.1);
+}
+
+.composer__box textarea {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  line-height: 1.5;
+  resize: none;
+  outline: none;
+  min-height: 32px;
+  max-height: 140px;
+  padding: 4px 0;
+  align-self: center;
+}
+
+.composer__box textarea::placeholder {
+  color: #6b7280;
+}
+
+.composer__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Microphone Voice Dictation Button */
+.mic-button {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--line-dim);
+  color: #4b5262;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all var(--dur-fast) ease;
+}
+
+.mic-button:hover {
+  background: rgba(4, 120, 87, 0.08);
+  border-color: rgba(4, 120, 87, 0.3);
+  color: var(--brand-green);
+  transform: scale(1.05);
+}
+
+.mic-button.is-recording {
+  background: rgba(225, 29, 72, 0.15);
+  border-color: var(--accent-rose);
+  color: var(--accent-rose);
+  animation: pulse-recording 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse-recording {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 16px rgba(225, 29, 72, 0.3); }
+  50% { transform: scale(1.1); box-shadow: 0 0 24px rgba(225, 29, 72, 0.5); }
+}
+
+/* Call Button inside Composer (Forest Emerald Outfit Accent) */
+.composer-call-btn {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+  background: var(--brand-green-surface);
+  border: 1px solid rgba(4, 120, 87, 0.25);
+  color: var(--brand-green);
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all var(--dur-fast) ease;
+}
+
+.composer-call-btn:hover {
+  background: var(--brand-green);
+  border-color: var(--brand-green);
+  color: #ffffff;
+  box-shadow: 0 4px 16px var(--brand-green-glow);
+  transform: scale(1.05);
+}
+
+/* High-Contrast Send Button (Obsidian Outfit Black) */
+.send-button {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+  background: #111317;
+  border: none;
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-spring);
+}
+
+.send-button:hover {
+  background: var(--brand-green);
+  transform: scale(1.06);
+  box-shadow: 0 4px 16px var(--brand-green-glow);
+}
+
+.send-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  background: #e5e7eb;
+  color: #9ca3af;
+  transform: none;
+}
+
+.composer__meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  padding: 0 4px;
+}
+
+@media (max-width: 640px) {
+  .composer {
+    padding: 8px 12px 12px;
+  }
+  .composer__meta {
+    display: none;
+  }
+}

@@ -1,1 +1,1 @@
-<?php declare(strict_types=1); return ['host'=>getenv('DB_HOST') ?: '127.0.0.1','port'=>(int)(getenv('DB_PORT') ?: 3306),'name'=>getenv('DB_NAME') ?: 'tolkora','user'=>getenv('DB_USER') ?: '','pass'=>getenv('DB_PASS') ?: ''];
+<?php declare(strict_types=1); return ['host'=>\Tolkora\Core\Env::get('DB_HOST') ?: '127.0.0.1','port'=>(int)(\Tolkora\Core\Env::get('DB_PORT') ?: 3306),'name'=>\Tolkora\Core\Env::get('DB_NAME') ?: 'tolkora','user'=>\Tolkora\Core\Env::get('DB_USER') ?: '','pass'=>\Tolkora\Core\Env::get('DB_PASS') ?: ''];

@@ -9,7 +9,6 @@
     var theme = document.querySelector('[data-theme-select]').value;
     window.TolkoraStorage.set('theme', theme);
     window.TolkoraTheme.apply(theme);
-    window.TolkoraStorage.set('elevenlabsKey', window.TolkoraElevenLabsKey.get());
     close();
   });
   document.querySelector('[data-delete-account]').addEventListener('click', function () {

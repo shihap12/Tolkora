@@ -1,76 +1,275 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070b15">
-  <title>Practice room | Tolkora</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tolkora — AI English Practice Soundstage</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="Talkora.svg?v=20261126-crop">
+  <meta name="theme-color" content="#faf4ec">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/base/variables.css">
-  <link rel="stylesheet" href="css/base/themes.css">
-  <link rel="stylesheet" href="css/base/typography.css">
-  <link rel="stylesheet" href="css/layout/app-layout.css">
-  <link rel="stylesheet" href="css/layout/sidebar-main.css">
-  <link rel="stylesheet" href="css/layout/sidebar-corrections.css">
-  <link rel="stylesheet" href="css/layout/chat-area.css">
-  <link rel="stylesheet" href="css/components/conversation-list.css">
-  <link rel="stylesheet" href="css/components/message.css">
-  <link rel="stylesheet" href="css/components/composer.css">
-  <link rel="stylesheet" href="css/components/correction-card.css">
-  <link rel="stylesheet" href="css/components/settings-modal.css">
-  <link rel="stylesheet" href="css/components/toast.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.bundle.css?v=20261127-v9">
 </head>
-<body class="app-page captcha-guard-pending">
+<body class="app-page">
   <div class="app-shell" data-app-shell>
-    <aside class="sidebar-main" data-sidebar>
-      <a class="app-brand" href="index.html"><img src="Talkora.svg" alt=""><span>Tolkora</span></a>
-      <button class="new-conversation" data-new-conversation><span>+</span> New conversation</button>
-      <div class="conversation-heading"><span>Recent practice</span><span data-conversation-count>0</span></div>
-      <nav class="conversation-list" data-conversation-list aria-label="Conversations"></nav>
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar-main" data-sidebar aria-label="Main Navigation">
+      <div class="sidebar-main__top">
+        <a class="app-brand" href="index.html" aria-label="Tolkora Home">
+          <img src="Talkora.svg?v=20261126-crop" alt="Tolkora" class="app-brand__logo" height="38">
+        </a>
+        <button type="button" class="sidebar-collapse-btn" data-toggle-sidebar aria-label="Collapse sidebar" title="Toggle Sidebar (Ctrl+B)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        </button>
+      </div>
+
+      <button type="button" class="new-conversation" data-new-conversation aria-label="Start new practice session">
+        <div class="new-conversation__label">
+          <span>+</span> New session
+        </div>
+        <span class="new-conversation__kbd">Ctrl K</span>
+      </button>
+
+      <div class="conversation-heading">
+        <span>Recent practice</span>
+        <span data-conversation-count>0</span>
+      </div>
+
+      <nav class="conversation-list" data-conversation-list aria-label="Recent Conversations"></nav>
+
       <div class="sidebar-main__bottom">
-        <div class="usage-card"><div class="usage-card__top"><span>Daily practice</span><strong data-usage-label>—</strong></div><div class="usage-bar"><span data-usage-bar></span></div><small data-usage-copy>Loading your usage…</small></div>
-        <button class="profile-button" data-profile-button><span class="profile-avatar" data-profile-avatar>?</span><span data-profile-name>Loading profile</span><span class="profile-chevron">⌄</span></button>
-        <button class="logout-button" data-logout>Sign out</button>
+        <div class="usage-card">
+          <div class="usage-card__top">
+            <span>Voice practice</span>
+            <strong data-usage-label>—</strong>
+          </div>
+          <div class="usage-bar">
+            <span data-usage-bar></span>
+          </div>
+          <small data-usage-copy>Loading…</small>
+        </div>
+
+        <div class="sidebar-user-row">
+          <button type="button" class="profile-button" data-profile-button aria-label="Account Settings" title="Preferences">
+            <span class="profile-avatar" data-profile-avatar>U</span>
+            <div class="profile-name-wrap">
+              <strong data-profile-name>User</strong>
+              <span data-profile-email></span>
+            </div>
+            <span class="profile-chevron">⚙</span>
+          </button>
+          <button type="button" class="logout-icon-button" data-logout aria-label="Sign out" title="Sign out">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
       </div>
     </aside>
+
+    <!-- Main Chat Soundstage -->
     <main class="chat-area">
       <header class="chat-header">
-        <button class="mobile-menu" data-mobile-menu aria-label="Open menu">☰</button>
-        <div><span class="chat-header__eyebrow">English practice room</span><h1 data-chat-title>Start a new conversation</h1></div>
-        <div class="chat-header__actions"><span class="online-pill"><i></i> Ready to practice</span><button class="icon-button" data-clear-chat aria-label="Clear conversation">⋯</button></div>
+        <div class="chat-header__start">
+          <button type="button" class="chat-header__toggle-btn" data-sidebar-trigger aria-label="Toggle sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+          </button>
+          <div class="model-badge">
+            <span class="sparkle">✦</span> Tolkora Voice 2.5
+          </div>
+          <h1 class="chat-header__title" data-chat-title>Tolkora Practice</h1>
+        </div>
+
+        <div class="chat-header__actions">
+          <button type="button" class="corrections-pill-btn" data-toggle-corrections aria-label="View gentle corrections" title="Toggle corrections">
+            <span>✦</span> <span class="label-text">Corrections</span> <span class="badge" data-header-correction-count>0</span>
+          </button>
+          <button type="button" class="header-new-chat-btn" data-header-new-chat aria-label="New chat" title="Start new conversation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
       </header>
+
       <section class="message-stage" data-message-stage>
-        <div class="empty-state" data-empty-state><div class="empty-state__icon">✦</div><h2>What would you like to talk about?</h2><p>Choose a topic or start with a simple hello. Your corrections will appear beside the conversation.</p><div class="topic-chips"><button data-topic="Travel">Travel</button><button data-topic="Daily life">Daily life</button><button data-topic="Job interview">Job interview</button></div></div>
+        <!-- Dialogue Stream: Rendered live with high-contrast Obsidian & Emerald -->
         <div class="message-list" data-message-list aria-live="polite"></div>
-        <div class="typing-indicator" data-typing><span></span><span></span><span></span><em>Tolkora is thinking</em></div>
+
+        <!-- Structured Welcome Hero (shown when starting a new session or 0 messages) -->
+        <div class="empty-state" data-empty-state>
+          <div class="soundstage-ambient-orb" aria-hidden="true">
+            <span>✦</span>
+          </div>
+          <h2>Where would you like to speak today?</h2>
+          <p>Choose a realistic spoken scenario or start chatting naturally. Gentle corrections will guide your pronunciation and natural phrasing.</p>
+
+          <div class="scenario-grid">
+            <button type="button" class="scenario-card" data-topic="Job Interview Simulation">
+              <div class="scenario-card__header">
+                <span class="scenario-card__title">
+                  <svg class="scenario-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                  Job Interview
+                </span>
+                <span class="scenario-card__tag">Career</span>
+              </div>
+              <p>Practice answering 'Tell me about yourself' and behavioural questions with native confidence.</p>
+            </button>
+            <button type="button" class="scenario-card" data-topic="Airport &amp; Travel Assistance">
+              <div class="scenario-card__header">
+                <span class="scenario-card__title">
+                  <svg class="scenario-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                  Airport &amp; Travel
+                </span>
+                <span class="scenario-card__tag">Travel</span>
+              </div>
+              <p>Master flight check-in, customs declarations, and spontaneous hotel arrangements.</p>
+            </button>
+            <button type="button" class="scenario-card" data-topic="Casual Daily Chit-Chat">
+              <div class="scenario-card__header">
+                <span class="scenario-card__title">
+                  <svg class="scenario-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                  Casual Chit-Chat
+                </span>
+                <span class="scenario-card__tag">Fluency</span>
+              </div>
+              <p>Talk naturally about your weekend plans, hobbies, favourite movies, and food culture.</p>
+            </button>
+            <button type="button" class="scenario-card" data-topic="Business Pitch &amp; Meetings">
+              <div class="scenario-card__header">
+                <span class="scenario-card__title">
+                  <svg class="scenario-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  Business Pitch
+                </span>
+                <span class="scenario-card__tag">Executive</span>
+              </div>
+              <p>Present a project proposal succinctly and navigate challenging impromptu objections.</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="typing-indicator" data-typing hidden aria-live="polite" aria-label="Tolkora is thinking">
+          <span></span><span></span><span></span>
+        </div>
       </section>
-      <form class="composer" data-composer><div class="composer__hint">Practice naturally. Mistakes are welcome.</div><div class="composer__row"><textarea data-message-input rows="1" maxlength="4000" placeholder="Write what you want to say…" aria-label="Message"></textarea><button class="send-button" type="submit" aria-label="Send message">↑</button></div><div class="composer__meta"><span>Press Enter to send · Shift + Enter for a new line</span><button type="button" class="voice-button" data-voice-button>◉ Voice practice <small>soon</small></button></div></form>
+
+      <!-- Precision Composer Deck -->
+      <form class="composer" data-composer>
+        <div class="composer__box">
+          <textarea data-message-input rows="1" maxlength="4000" placeholder="Type a message or speak…" aria-label="Message"></textarea>
+          <div class="composer__actions">
+            <button type="button" class="mic-button" data-mic-button aria-label="Voice dictation" title="Voice dictation">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </button>
+            <button type="button" class="composer-call-btn" data-voice-button aria-label="Start Voice Practice" title="Start Live Voice Practice">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </button>
+            <button type="submit" class="send-button" aria-label="Send message" title="Send message">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="composer__meta">
+          <span>Press Enter to send · Shift + Enter for newline</span>
+        </div>
+      </form>
     </main>
-    <aside class="sidebar-corrections" data-corrections-panel><div class="corrections-head"><div><span class="chat-header__eyebrow">Your progress</span><h2>Gentle corrections</h2></div><span class="correction-count" data-correction-count>0</span></div><p class="corrections-intro">Small notes to help you sound more natural — never interrupting your flow.</p><div class="correction-list" data-correction-list><div class="correction-empty">Corrections will appear here after your first message.</div></div><div class="correction-tip"><span>✦</span><p><strong>Keep going.</strong><br>Fluency grows through practice, not perfection.</p></div></aside>
+
+    <!-- Right Marginalia & Gentle Corrections Rail / Mobile Sheet -->
+    <aside class="sidebar-corrections" data-corrections-panel aria-label="Gentle Corrections">
+      <div class="sheet-drag-handle" aria-hidden="true"></div>
+      <div class="corrections-head">
+        <div class="corrections-head__title-wrap">
+          <h2>Gentle corrections</h2>
+          <span class="correction-count" data-correction-count>0</span>
+        </div>
+        <button type="button" class="corrections-close-btn" data-close-corrections aria-label="Close corrections">
+          ✕
+        </button>
+      </div>
+      <p class="corrections-intro">Subtle guidance to sound more natural — without interrupting spoken flow.</p>
+
+      <div class="correction-list" data-correction-list></div>
+
+      <div class="correction-tip">
+        <span>✦</span>
+        <p><strong>Keep speaking.</strong><br>Fluency grows through active practice, not perfection.</p>
+      </div>
+    </aside>
   </div>
-  <div class="modal-backdrop" data-settings-modal hidden><section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title"><button class="modal-close" data-close-settings aria-label="Close settings">×</button><span class="chat-header__eyebrow">Account settings</span><h2 id="settings-title">Your practice space</h2><div class="settings-row"><div><strong>Appearance</strong><small>Choose the mood for your room.</small></div><select data-theme-select><option value="dark">Midnight</option><option value="dawn">Dawn</option></select></div><div class="settings-row"><div><strong>ElevenLabs voice key</strong><small>Kept only in this browser session.</small></div><input data-elevenlabs-key type="password" placeholder="Optional key" autocomplete="off"></div><button class="settings-save" data-save-settings>Save preferences</button><hr><button class="danger-button" data-delete-account>Delete my account</button></section></div>
+
+  <!-- Mobile Drawer Backdrop -->
+  <div class="drawer-backdrop" data-drawer-backdrop aria-hidden="true"></div>
+
+  <!-- Live Reactive Acoustic Voice Call Soundstage Modal -->
+  <div class="call-panel" data-call-panel hidden role="dialog" aria-modal="true" aria-label="Live Voice Call">
+    <div class="call-panel__top">
+      <div class="call-panel__badge">
+        <i></i> Live Voice Soundstage
+      </div>
+      <h2 class="call-panel__title">Tolkora English Practice</h2>
+      <div class="call-panel__timer" data-call-timer>00:00</div>
+    </div>
+
+    <div class="call-panel__visualizer-stage">
+      <div class="call-panel__visualizer">
+        <span class="core">◉</span>
+      </div>
+      <div class="harmonic-waveform" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="call-panel__status" data-call-status>Listening to your voice…</div>
+    </div>
+
+    <div class="call-panel__controls">
+      <button type="button" class="call-button call-button--mute" data-call-mute aria-label="Tap to speak" title="Tap to Speak / Send">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+      </button>
+      <button type="button" class="call-button call-button--end" data-call-end aria-label="End call" title="End Practice Session">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Preferences & Settings Modal -->
+  <div class="modal-backdrop" data-settings-modal hidden>
+    <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <button class="modal-close" data-close-settings aria-label="Close settings">×</button>
+      <span class="chat-header__eyebrow">Studio Preferences</span>
+      <h2 id="settings-title">Acoustic Practice Space</h2>
+
+      <div class="settings-row">
+        <div>
+          <strong>Appearance Lighting</strong>
+          <small>Select studio mood.</small>
+        </div>
+        <select data-theme-select aria-label="Theme">
+          <option value="dark">Nocturnal Obsidian</option>
+          <option value="dawn">Dawn Pearl</option>
+        </select>
+      </div>
+
+      <div class="settings-row">
+        <div>
+          <strong>AI Voice Accent</strong>
+          <small>Select preferred native speaker accent.</small>
+        </div>
+        <select data-voice-accent aria-label="Voice Accent">
+          <option value="en-US">American Native (California)</option>
+          <option value="en-GB">British Native (Received Pronunciation)</option>
+          <option value="en-AU">Australian Native (Sydney)</option>
+        </select>
+      </div>
+
+      <button class="settings-save" data-save-settings>Save preferences</button>
+      <hr>
+      <button class="danger-button" data-delete-account>Delete my account</button>
+    </section>
+  </div>
+
   <div class="toast" data-toast role="status" aria-live="polite"></div>
-  <script src="js/config.js"></script>
-  <script src="js/core/api-client.js"></script>
-  <script src="js/auth/captcha-guard.js"></script>
-  <script src="js/core/state.js"></script>
-  <script src="js/core/storage.js"></script>
-  <script src="js/utils/dom.js"></script>
-  <script src="js/auth/session-guard.js"></script>
-  <script src="js/conversations/conversation-service.js"></script>
-  <script src="js/conversations/conversation-list.js"></script>
-  <script src="js/chat/message-renderer.js"></script>
-  <script src="js/chat/chat-service.js"></script>
-  <script src="js/chat/composer.js"></script>
-  <script src="js/corrections/corrections-view.js"></script>
-  <script src="js/usage/usage-meter.js"></script>
-  <script src="js/settings/theme.js"></script>
-  <script src="js/settings/elevenlabs-key.js"></script>
-  <script src="js/settings/settings-modal.js"></script>
-  <script src="js/voice/call-controller.js"></script>
-  <script src="js/auth/logout.js"></script>
-  <script src="js/layout/layout-controller.js"></script>
+
+  <!-- Consolidated Application Scripts (1 single fast cached request instead of 40) -->
+  <script src="js/app.bundle.js?v=20261127-v17-voicesep"></script>
 </body>
 </html>
